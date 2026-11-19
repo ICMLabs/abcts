@@ -1,0 +1,193 @@
+tune 0
+bounds  width=701.797 height=313.626 top=-15.000
+systems 2
+system 0 width=701.797 originY=0.000
+  staff 0 originY=150.822
+    staffline 15.000,-7.750 -> 686.797,-7.750 t=0.700
+    staffline 15.000,-15.500 -> 686.797,-15.500 t=0.700
+    staffline 15.000,-23.250 -> 686.797,-23.250 t=0.700
+    staffline 15.000,-31.000 -> 686.797,-31.000 t=0.700
+    staffline 15.000,-38.750 -> 686.797,-38.750 t=0.700
+    title x=0.000 w=0.000
+      text  350.000,-116.262 size=27.000 "Happy Birthday with chords"
+    clef x=15.000 w=24.051
+      glyph gClef 20.000,-15.500
+    keySignature x=49.051 w=6.750
+      glyph accidentalFlat 49.051,-23.250
+    timeSignature x=65.801 w=11.795
+      glyph timeSig3 66.831,-31.000
+      glyph timeSig4 65.801,-15.500
+    tempo x=87.596 w=0.000
+      glyph noteheadBlack 160.007,-83.327 scale=0.750
+      line  167.064,-84.296 -> 167.064,-97.858 t=0.600
+      text  87.596,-80.702 size=20.000 bold "Allegro"
+      text  172.364,-80.702 size=20.000 bold "= 120"
+    note@-6 x=106.034 w=36.742
+      glyph flag8thUp 115.244,-27.125
+      glyph augmentationDot 118.844,-3.875
+      glyph noteheadBlack 106.034,0.000
+      line  104.034,0.000 -> 117.844,0.000 t=0.700
+      line  115.344,-1.292 -> 115.344,-27.125 t=1.000
+      text  106.034,21.047 size=17.000 bold "Hap-" +""
+    note@-6 x=139.956 w=21.213
+      glyph flag16thUp 149.166,-27.125
+      glyph noteheadBlack 139.956,0.000
+      line  137.956,0.000 -> 151.766,0.000 t=0.700
+      line  149.266,-1.292 -> 149.266,-27.125 t=1.000
+      text  139.956,21.047 size=17.000 bold "py" +""
+    bar x=161.859 w=0.600
+      line  162.159,-38.750 -> 162.159,-7.750 t=0.600
+    note@-5 x=194.140 w=42.426
+      glyph noteheadBlack 194.140,-3.875
+      line  203.450,-5.167 -> 203.450,-31.000 t=1.000
+      text  199.045,-59.577 size=16.000 "F"
+      text  194.140,21.047 size=17.000 bold "birth-" +""
+    note@-6 x=229.656 w=42.426
+      glyph noteheadBlack 229.656,0.000
+      line  227.656,0.000 -> 241.466,0.000 t=0.700
+      line  238.966,-1.292 -> 238.966,-27.125 t=1.000
+      text  229.656,21.047 size=17.000 bold "day" +""
+    note@-3 x=256.603 w=42.426
+      glyph noteheadBlack 256.603,-11.625
+      line  265.913,-12.917 -> 265.913,-38.750 t=1.000
+      text  256.603,21.047 size=17.000 bold "to" +""
+    bar x=283.551 w=0.600
+      line  283.851,-38.750 -> 283.851,-7.750 t=0.600
+    note@-4 x=309.910 w=51.962
+      glyph augmentationDot 322.720,-11.625
+      glyph noteheadBlack 309.910,-7.750
+      line  319.220,-9.042 -> 319.220,-34.875 t=1.000
+      text  314.815,-59.577 size=16.000 "C"
+      text  309.910,21.047 size=17.000 bold "you," +""
+    rest x=342.914 w=30.000
+      glyph rest8th 342.914,-23.250
+    note@-6 x=369.886 w=36.742
+      glyph flag8thUp 379.096,-27.125
+      glyph augmentationDot 382.696,-3.875
+      glyph noteheadBlack 369.886,0.000
+      line  367.886,0.000 -> 381.696,0.000 t=0.700
+      line  379.196,-1.292 -> 379.196,-27.125 t=1.000
+      text  369.886,21.047 size=17.000 bold "Hap-" +""
+    note@-6 x=403.808 w=21.213
+      glyph flag16thUp 413.018,-27.125
+      glyph noteheadBlack 403.808,0.000
+      line  401.808,0.000 -> 415.618,0.000 t=0.700
+      line  413.118,-1.292 -> 413.118,-27.125 t=1.000
+      text  403.808,21.047 size=17.000 bold "py" +""
+    bar x=425.711 w=0.600
+      line  426.011,-38.750 -> 426.011,-7.750 t=0.600
+    note@-5 x=457.992 w=42.426
+      glyph noteheadBlack 457.992,-3.875
+      line  467.302,-5.167 -> 467.302,-31.000 t=1.000
+      text  462.897,-59.577 size=16.000 "C"
+      text  457.992,21.047 size=17.000 bold "birth-" +""
+    note@-6 x=493.508 w=42.426
+      glyph noteheadBlack 493.508,0.000
+      line  491.508,0.000 -> 505.318,0.000 t=0.700
+      line  502.818,-1.292 -> 502.818,-27.125 t=1.000
+      text  493.508,21.047 size=17.000 bold "day" +""
+    note@-2 x=520.455 w=42.426
+      glyph noteheadBlack 520.455,-15.500
+      line  529.765,-16.792 -> 529.765,-42.625 t=1.000
+      text  520.455,21.047 size=17.000 bold "to" +""
+    bar x=547.403 w=0.600
+      line  547.703,-38.750 -> 547.703,-7.750 t=0.600
+    note@-3 x=573.762 w=51.962
+      glyph augmentationDot 586.572,-11.625
+      glyph noteheadBlack 573.762,-11.625
+      line  583.072,-12.917 -> 583.072,-38.750 t=1.000
+      text  578.667,-59.577 size=16.000 "F"
+      text  573.762,21.047 size=17.000 bold "you," +""
+    rest x=606.766 w=30.000
+      glyph rest8th 606.766,-23.250
+    note@-6 x=631.855 w=36.742
+      glyph flag8thUp 641.065,-27.125
+      glyph augmentationDot 644.665,-3.875
+      glyph noteheadBlack 631.855,0.000
+      line  629.855,0.000 -> 643.665,0.000 t=0.700
+      line  641.165,-1.292 -> 641.165,-27.125 t=1.000
+      text  631.855,21.047 size=17.000 bold "hap-" +""
+    note@-6 x=663.894 w=21.213
+      glyph flag16thUp 673.104,-27.125
+      glyph noteheadBlack 663.894,0.000
+      line  661.894,0.000 -> 675.704,0.000 t=0.700
+      line  673.204,-1.292 -> 673.204,-27.125 t=1.000
+      text  663.894,21.047 size=17.000 bold "py" +""
+    bar x=685.797 w=0.600
+      line  686.097,-38.750 -> 686.097,-7.750 t=0.600
+system 1 width=701.797 originY=177.584
+  staff 0 originY=75.577
+    staffline 15.000,-7.750 -> 686.797,-7.750 t=0.700
+    staffline 15.000,-15.500 -> 686.797,-15.500 t=0.700
+    staffline 15.000,-23.250 -> 686.797,-23.250 t=0.700
+    staffline 15.000,-31.000 -> 686.797,-31.000 t=0.700
+    staffline 15.000,-38.750 -> 686.797,-38.750 t=0.700
+    clef x=15.000 w=24.051
+      glyph gClef 20.000,-15.500
+    keySignature x=49.051 w=6.750
+      glyph accidentalFlat 49.051,-23.250
+    note@1 x=87.082 w=42.426
+      glyph noteheadBlack 87.082,-27.125
+      line  87.582,-25.833 -> 87.582,0.000 t=1.000
+      text  91.987,-59.577 size=16.000 "F"
+      text  87.082,24.750 size=17.000 bold "birth-" +""
+    note@-1 x=131.211 w=42.426
+      glyph noteheadBlack 131.211,-19.375
+      line  140.521,-20.667 -> 140.521,-46.500 t=1.000
+      text  131.211,24.750 size=17.000 bold "day" +""
+    note@-3 x=175.341 w=42.426
+      glyph noteheadBlack 175.341,-11.625
+      line  184.651,-12.917 -> 184.651,-38.750 t=1.000
+      text  175.341,24.750 size=17.000 bold "dear" +""
+    bar x=219.470 w=0.600
+      line  219.770,-38.750 -> 219.770,-7.750 t=0.600
+    note@-4 x=243.806 w=42.426
+      glyph noteheadBlack 243.806,-7.750
+      line  253.116,-9.042 -> 253.116,-34.875 t=1.000
+      text  248.711,-59.577 size=16.000 "B♭"
+      text  243.806,24.750 size=17.000 bold "fel-" +""
+    note@-5 x=287.935 w=30.000
+      glyph flag8thUp 297.145,-31.000
+      glyph noteheadBlack 287.935,-3.875
+      line  297.245,-5.167 -> 297.245,-31.000 t=1.000
+      text  287.935,24.750 size=17.000 bold "low," +""
+    rest x=319.139 w=30.000
+      glyph rest8th 319.139,-23.250
+    note@0 x=350.343 w=36.742
+      glyph flag8thDown 350.343,3.875
+      glyph augmentationDot 363.153,-27.125
+      glyph noteheadBlack 350.343,-23.250
+      line  350.843,-23.250 -> 350.843,3.875 t=1.000
+      text  350.343,24.750 size=17.000 bold "hap-" +""
+    note@0 x=388.560 w=21.213
+      glyph flag16thDown 388.560,3.875
+      glyph noteheadBlack 388.560,-23.250
+      line  389.060,-23.250 -> 389.060,3.875 t=1.000
+      text  388.560,24.750 size=17.000 bold "py" +""
+    bar x=410.624 w=0.600
+      line  410.924,-38.750 -> 410.924,-7.750 t=0.600
+    note@-1 x=442.906 w=42.426
+      glyph noteheadBlack 442.906,-19.375
+      line  452.216,-20.667 -> 452.216,-46.500 t=1.000
+      text  447.811,-59.577 size=16.000 "F"
+      text  442.906,24.750 size=17.000 bold "birth-" +""
+    note@-3 x=487.035 w=42.426
+      glyph noteheadBlack 487.035,-11.625
+      line  496.345,-12.917 -> 496.345,-38.750 t=1.000
+      text  487.035,24.750 size=17.000 bold "day" +""
+    note@-2 x=531.164 w=42.426
+      glyph noteheadBlack 531.164,-15.500
+      line  540.474,-16.792 -> 540.474,-42.625 t=1.000
+      text  536.069,-59.577 size=16.000 "C"
+      text  531.164,24.750 size=17.000 bold "to" +""
+    bar x=575.293 w=0.600
+      line  575.593,-38.750 -> 575.593,-7.750 t=0.600
+    note@-3 x=602.363 w=73.485
+      glyph augmentationDot 615.733,-11.625
+      glyph noteheadHalf 602.363,-11.625
+      line  612.233,-12.917 -> 612.233,-38.750 t=1.000
+      text  607.548,-59.577 size=16.000 "F"
+      text  602.363,24.750 size=17.000 bold "you!" +""
+    bar x=678.797 w=9.600
+      line  679.097,-38.750 -> 679.097,-7.750 t=0.600
+      line  684.797,-38.750 -> 684.797,-7.750 t=4.000

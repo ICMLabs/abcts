@@ -1,0 +1,1132 @@
+tune 0
+bounds  width=792.750 height=631.262 top=-15.000
+systems 6
+system 0 width=792.750 originY=0.000
+  staff 0 originY=131.862
+    staffline 15.000,-7.750 -> 685.000,-7.750 t=0.700
+    staffline 15.000,-15.500 -> 685.000,-15.500 t=0.700
+    staffline 15.000,-23.250 -> 685.000,-23.250 t=0.700
+    staffline 15.000,-31.000 -> 685.000,-31.000 t=0.700
+    staffline 15.000,-38.750 -> 685.000,-38.750 t=0.700
+    title x=0.000 w=0.000
+      text  350.000,-97.302 size=27.000 "S5-1 Note Styles"
+      text  685.000,-64.742 size=19.000 italic "Test Fixture"
+    clef x=15.000 w=24.051
+      glyph gClef 20.000,-15.500
+    timeSignature x=49.051 w=11.795
+      glyph timeSig4 49.051,-31.000
+      glyph timeSig4 49.051,-15.500
+    note@-6 x=70.846 w=42.426
+      glyph noteheadBlack 70.846,0.000
+      line  68.846,0.000 -> 82.656,0.000 t=0.700
+      line  80.156,-1.292 -> 80.156,-27.125 t=1.000
+    note@-5 x=224.135 w=42.426
+      glyph noteheadBlack 224.135,-3.875
+      line  233.445,-5.167 -> 233.445,-31.000 t=1.000
+    note@-4 x=377.423 w=42.426
+      glyph noteheadBlack 377.423,-7.750
+      line  386.733,-9.042 -> 386.733,-34.875 t=1.000
+    note@-3 x=530.712 w=42.426
+      glyph noteheadBlack 530.712,-11.625
+      line  540.022,-12.917 -> 540.022,-38.750 t=1.000
+    bar x=684.000 w=0.600
+      line  684.300,-38.750 -> 684.300,-7.750 t=0.600
+system 1 width=700.000 originY=171.010
+  staff 0 originY=53.182
+    staffline 15.000,-7.750 -> 685.000,-7.750 t=0.700
+    staffline 15.000,-15.500 -> 685.000,-15.500 t=0.700
+    staffline 15.000,-23.250 -> 685.000,-23.250 t=0.700
+    staffline 15.000,-31.000 -> 685.000,-31.000 t=0.700
+    staffline 15.000,-38.750 -> 685.000,-38.750 t=0.700
+    clef x=15.000 w=24.051
+      glyph gClef 20.000,-15.500
+    note@-2 x=49.051 w=42.426
+      glyph noteheadDiamondBlack 49.051,-15.500
+      line  56.051,-16.792 -> 56.051,-42.625 t=1.000
+    note@-1 x=207.788 w=42.426
+      glyph noteheadDiamondBlack 207.788,-19.375
+      line  214.788,-20.667 -> 214.788,-46.500 t=1.000
+    note@0 x=366.526 w=42.426
+      glyph noteheadDiamondBlack 366.526,-23.250
+      line  367.026,-23.250 -> 367.026,3.875 t=1.000
+    note@1 x=525.263 w=42.426
+      glyph noteheadDiamondBlack 525.263,-27.125
+      line  525.763,-25.833 -> 525.763,0.000 t=1.000
+    bar x=684.000 w=0.600
+      line  684.300,-38.750 -> 684.300,-7.750 t=0.600
+system 2 width=700.000 originY=263.340
+  staff 0 originY=53.182
+    staffline 15.000,-7.750 -> 685.000,-7.750 t=0.700
+    staffline 15.000,-15.500 -> 685.000,-15.500 t=0.700
+    staffline 15.000,-23.250 -> 685.000,-23.250 t=0.700
+    staffline 15.000,-31.000 -> 685.000,-31.000 t=0.700
+    staffline 15.000,-38.750 -> 685.000,-38.750 t=0.700
+    clef x=15.000 w=24.051
+      glyph gClef 20.000,-15.500
+    note@1 x=49.051 w=42.426
+      glyph noteheadSlashHorizontalEnds 49.051,-27.125
+      line  49.551,-21.958 -> 49.551,0.000 t=1.000
+    note@0 x=207.788 w=42.426
+      glyph noteheadSlashHorizontalEnds 207.788,-23.250
+      line  208.288,-19.375 -> 208.288,3.875 t=1.000
+    note@-1 x=366.526 w=42.426
+      glyph noteheadSlashHorizontalEnds 366.526,-19.375
+      line  375.026,-24.542 -> 375.026,-46.500 t=1.000
+    note@-2 x=525.263 w=42.426
+      glyph noteheadSlashHorizontalEnds 525.263,-15.500
+      line  533.763,-20.667 -> 533.763,-42.625 t=1.000
+    bar x=684.000 w=0.600
+      line  684.300,-38.750 -> 684.300,-7.750 t=0.600
+system 3 width=700.000 originY=355.670
+  staff 0 originY=53.182
+    staffline 15.000,-7.750 -> 685.000,-7.750 t=0.700
+    staffline 15.000,-15.500 -> 685.000,-15.500 t=0.700
+    staffline 15.000,-23.250 -> 685.000,-23.250 t=0.700
+    staffline 15.000,-31.000 -> 685.000,-31.000 t=0.700
+    staffline 15.000,-38.750 -> 685.000,-38.750 t=0.700
+    clef x=15.000 w=24.051
+      glyph gClef 20.000,-15.500
+    note@-3 x=49.051 w=42.426
+      glyph noteheadXBlack 49.051,-11.625
+      line  58.394,-12.917 -> 58.394,-38.750 t=1.000
+    note@-4 x=207.788 w=42.426
+      glyph noteheadXBlack 207.788,-7.750
+      line  217.131,-9.042 -> 217.131,-34.875 t=1.000
+    note@-5 x=366.526 w=42.426
+      glyph noteheadXBlack 366.526,-3.875
+      line  375.869,-5.167 -> 375.869,-31.000 t=1.000
+    note@-6 x=525.263 w=42.426
+      glyph noteheadXBlack 525.263,0.000
+      line  523.263,0.000 -> 537.106,0.000 t=0.700
+      line  534.606,-1.292 -> 534.606,-27.125 t=1.000
+    bar x=684.000 w=0.600
+      line  684.300,-38.750 -> 684.300,-7.750 t=0.600
+system 4 width=700.000 originY=448.000
+  staff 0 originY=53.182
+    staffline 15.000,-7.750 -> 685.000,-7.750 t=0.700
+    staffline 15.000,-15.500 -> 685.000,-15.500 t=0.700
+    staffline 15.000,-23.250 -> 685.000,-23.250 t=0.700
+    staffline 15.000,-31.000 -> 685.000,-31.000 t=0.700
+    staffline 15.000,-38.750 -> 685.000,-38.750 t=0.700
+    clef x=15.000 w=24.051
+      glyph gClef 20.000,-15.500
+    note@-6 x=49.051 w=42.426
+      glyph noteheadTriangleUpBlack 49.051,0.000
+      line  47.051,0.000 -> 60.051,0.000 t=0.700
+      line  57.551,3.358 -> 57.551,-27.125 t=1.000
+    note@-4 x=207.788 w=42.426
+      glyph noteheadTriangleUpBlack 207.788,-7.750
+      line  216.288,-4.392 -> 216.288,-34.875 t=1.000
+    note@-2 x=366.526 w=42.426
+      glyph noteheadTriangleUpBlack 366.526,-15.500
+      line  375.026,-12.142 -> 375.026,-42.625 t=1.000
+    note@1 x=525.263 w=42.426
+      glyph noteheadTriangleUpBlack 525.263,-27.125
+      line  525.763,-23.121 -> 525.763,0.000 t=1.000
+    bar x=684.000 w=0.600
+      line  684.300,-38.750 -> 684.300,-7.750 t=0.600
+system 5 width=422.462 originY=540.330
+  staff 0 originY=53.182
+    staffline 15.000,-7.750 -> 407.462,-7.750 t=0.700
+    staffline 15.000,-15.500 -> 407.462,-15.500 t=0.700
+    staffline 15.000,-23.250 -> 407.462,-23.250 t=0.700
+    staffline 15.000,-31.000 -> 407.462,-31.000 t=0.700
+    staffline 15.000,-38.750 -> 407.462,-38.750 t=0.700
+    clef x=15.000 w=24.051
+      glyph gClef 20.000,-15.500
+    note@1 x=49.051 w=42.426
+      glyph noteheadBlack 49.051,-27.125
+      line  49.551,-25.833 -> 49.551,0.000 t=1.000
+    note@0 x=91.477 w=42.426
+      glyph noteheadBlack 91.477,-23.250
+      line  91.977,-23.250 -> 91.977,3.875 t=1.000
+    note@-1 x=133.904 w=42.426
+      glyph noteheadBlack 133.904,-19.375
+      line  143.214,-20.667 -> 143.214,-46.500 t=1.000
+    note@-2 x=176.330 w=42.426
+      glyph noteheadBlack 176.330,-15.500
+      line  185.640,-16.792 -> 185.640,-42.625 t=1.000
+    bar x=218.757 w=0.600
+      line  219.057,-38.750 -> 219.057,-7.750 t=0.600
+    note@-3 x=229.757 w=42.426
+      glyph noteheadBlack 229.757,-11.625
+      line  239.067,-12.917 -> 239.067,-38.750 t=1.000
+    note@-4 x=272.183 w=42.426
+      glyph noteheadBlack 272.183,-7.750
+      line  281.493,-9.042 -> 281.493,-34.875 t=1.000
+    note@-5 x=314.609 w=42.426
+      glyph noteheadBlack 314.609,-3.875
+      line  323.919,-5.167 -> 323.919,-31.000 t=1.000
+    note@-6 x=357.036 w=42.426
+      glyph noteheadBlack 357.036,0.000
+      line  355.036,0.000 -> 368.846,0.000 t=0.700
+      line  366.346,-1.292 -> 366.346,-27.125 t=1.000
+    bar x=399.462 w=9.600
+      line  399.762,-38.750 -> 399.762,-7.750 t=0.600
+      line  405.462,-38.750 -> 405.462,-7.750 t=4.000
+tune 1
+bounds  width=703.419 height=500.059 top=-15.000
+systems 4
+system 0 width=701.524 originY=0.000
+  staff 0 originY=124.765
+    staffline 15.000,-7.750 -> 686.524,-7.750 t=0.700
+    staffline 15.000,-15.500 -> 686.524,-15.500 t=0.700
+    staffline 15.000,-23.250 -> 686.524,-23.250 t=0.700
+    staffline 15.000,-31.000 -> 686.524,-31.000 t=0.700
+    staffline 15.000,-38.750 -> 686.524,-38.750 t=0.700
+    beam   84.089,1.938 -> 122.303,1.938 t=3.875
+    beam   145.982,1.938 -> 163.032,1.938 t=3.875
+    beam   162.432,-3.875 -> 157.432,-3.875 t=3.875
+    beam   218.823,1.938 -> 239.423,1.938 t=3.875
+    beam   218.823,-3.875 -> 228.823,-3.875 t=3.875
+    beam   324.428,-48.437 -> 335.838,-52.312 t=3.875
+    beam   360.270,-44.562 -> 371.680,-48.437 t=3.875
+    beam   410.336,-48.437 -> 438.476,-52.312 t=3.875
+    beam   427.876,-45.123 -> 438.476,-46.500 t=3.875
+    beam   448.686,-48.437 -> 469.286,-52.312 t=3.875
+    beam   458.686,-44.619 -> 469.286,-46.500 t=3.875
+    beam   485.277,-48.437 -> 506.753,-52.312 t=3.875
+    beam   496.153,-44.696 -> 506.753,-46.500 t=3.875
+    beam   516.963,-48.437 -> 537.563,-52.312 t=3.875
+    beam   526.963,-44.619 -> 537.563,-46.500 t=3.875
+    title x=0.000 w=0.000
+      text  350.000,-90.205 size=27.000 "S5-2 Alternate Note Heads"
+    clef x=15.000 w=24.051
+      glyph gClef 20.000,-15.500
+    timeSignature x=49.051 w=13.038
+      glyph timeSigCommon 49.051,-23.250
+    note@0 x=84.089 w=30.000
+      glyph noteheadSlashHorizontalEnds 84.089,-23.250
+      line  84.389,-18.600 -> 84.389,1.938 t=0.600
+      text  88.589,-60.645 size=16.000 "Am"
+    note@0 x=101.589 w=30.000
+      glyph noteheadSlashHorizontalEnds 101.589,-23.250
+      line  101.889,-18.600 -> 101.889,1.938 t=0.600
+    note@0 x=111.646 w=30.000
+      glyph noteheadSlashHorizontalEnds 111.646,-23.250
+      line  111.946,-18.600 -> 111.946,1.938 t=0.600
+    note@0 x=121.703 w=30.000
+      glyph noteheadSlashHorizontalEnds 121.703,-23.250
+      line  122.003,-18.600 -> 122.003,1.938 t=0.600
+    note@0 x=131.760 w=42.426
+      glyph noteheadSlashHorizontalEnds 131.760,-23.250
+      line  132.260,-19.375 -> 132.260,3.875 t=1.000
+    note@0 x=145.982 w=36.742
+      glyph augmentationDot 157.982,-27.125
+      glyph noteheadSlashHorizontalEnds 145.982,-23.250
+      line  146.282,-18.600 -> 146.282,1.938 t=0.600
+    note@0 x=162.432 w=21.213
+      glyph noteheadSlashHorizontalEnds 162.432,-23.250
+      line  162.732,-18.600 -> 162.732,1.938 t=0.600
+    bar x=177.432 w=0.600
+      line  177.732,-38.750 -> 177.732,-7.750 t=0.600
+    note@0 x=200.877 w=42.426
+      glyph noteheadSlashHorizontalEnds 200.877,-23.250
+      line  201.377,-19.375 -> 201.377,3.875 t=1.000
+      text  205.377,-60.645 size=16.000 "Dm"
+    note@0 x=218.823 w=21.213
+      glyph noteheadSlashHorizontalEnds 218.823,-23.250
+      line  219.123,-18.600 -> 219.123,1.938 t=0.600
+    note@0 x=228.823 w=21.213
+      glyph noteheadSlashHorizontalEnds 228.823,-23.250
+      line  229.123,-18.600 -> 229.123,1.938 t=0.600
+    note@0 x=238.823 w=30.000
+      glyph noteheadSlashHorizontalEnds 238.823,-23.250
+      line  239.123,-18.600 -> 239.123,1.938 t=0.600
+    note@0 x=254.604 w=60.000
+      glyph noteheadSlashWhiteWhole 254.604,-23.250
+      line  255.104,-23.250 -> 255.104,3.875 t=1.000
+      text  260.009,-60.645 size=16.000 "C"
+    bar x=274.718 w=0.600
+      line  275.018,-38.750 -> 275.018,-7.750 t=0.600
+    note@0 x=297.718 w=42.426
+      glyph noteheadSlashHorizontalEnds 297.718,-23.250
+      line  298.218,-19.375 -> 298.218,3.875 t=1.000
+      text  302.218,-60.645 size=16.000 "Am"
+    note@-2 x=315.218 w=30.000
+      glyph noteheadBlack 315.218,-15.500
+      line  324.728,-16.275 -> 324.728,-50.579 t=0.600
+    note@0 x=326.028 w=30.000
+      glyph noteheadBlack 326.028,-23.250
+      line  335.538,-24.025 -> 335.538,-54.250 t=0.600
+    note@0 x=336.838 w=42.426
+      glyph noteheadSlashHorizontalEnds 336.838,-23.250
+      line  337.338,-19.375 -> 337.338,3.875 t=1.000
+    note@-2 x=351.060 w=30.000
+      glyph noteheadBlack 351.060,-15.500
+      line  360.570,-16.275 -> 360.570,-46.704 t=0.600
+    note@-1 x=361.870 w=30.000
+      glyph noteheadBlack 361.870,-19.375
+      line  371.380,-20.150 -> 371.380,-50.375 t=0.600
+    bar x=377.680 w=0.600
+      line  377.980,-38.750 -> 377.980,-7.750 t=0.600
+    note@-5 x=401.126 w=30.000
+      glyph noteheadBlack 401.126,-3.875
+      line  410.636,-4.650 -> 410.636,-50.458 t=0.600
+      text  406.031,-60.645 size=16.000 "Dm"
+    note@0 x=419.476 w=21.213
+      glyph noteheadSlashHorizontalEnds 419.476,-23.250
+      line  428.176,-27.900 -> 428.176,-52.873 t=0.600
+    note@0 x=429.476 w=21.213
+      glyph noteheadSlashHorizontalEnds 429.476,-23.250
+      line  438.176,-27.900 -> 438.176,-54.250 t=0.600
+    note@-5 x=439.476 w=30.000
+      glyph noteheadBlack 439.476,-3.875
+      line  448.986,-4.650 -> 448.986,-50.488 t=0.600
+    note@0 x=450.286 w=21.213
+      glyph noteheadSlashHorizontalEnds 450.286,-23.250
+      line  458.986,-27.900 -> 458.986,-52.369 t=0.600
+    note@0 x=460.286 w=21.213
+      glyph noteheadSlashHorizontalEnds 460.286,-23.250
+      line  468.986,-27.900 -> 468.986,-54.250 t=0.600
+    note@-6 x=476.067 w=30.000
+      glyph noteheadBlack 476.067,0.000
+      line  474.067,0.000 -> 487.877,0.000 t=0.700
+      line  485.577,-0.775 -> 485.577,-50.483 t=0.600
+      text  480.972,-60.645 size=16.000 "C"
+    note@0 x=487.753 w=21.213
+      glyph noteheadSlashHorizontalEnds 487.753,-23.250
+      line  496.453,-27.900 -> 496.453,-52.446 t=0.600
+    note@0 x=497.753 w=21.213
+      glyph noteheadSlashHorizontalEnds 497.753,-23.250
+      line  506.453,-27.900 -> 506.453,-54.250 t=0.600
+    note@-6 x=507.753 w=30.000
+      glyph noteheadBlack 507.753,0.000
+      line  505.753,0.000 -> 519.563,0.000 t=0.700
+      line  517.263,-0.775 -> 517.263,-50.488 t=0.600
+    note@0 x=518.563 w=21.213
+      glyph noteheadSlashHorizontalEnds 518.563,-23.250
+      line  527.263,-27.900 -> 527.263,-52.369 t=0.600
+    note@0 x=528.563 w=21.213
+      glyph noteheadSlashHorizontalEnds 528.563,-23.250
+      line  537.263,-27.900 -> 537.263,-54.250 t=0.600
+    bar x=543.563 w=0.600
+      line  543.863,-38.750 -> 543.863,-7.750 t=0.600
+    note@0 x=554.563 w=84.853
+      glyph noteheadSlashWhiteWhole 554.563,-23.250
+    bar x=583.009 w=0.600
+      line  583.309,-38.750 -> 583.309,-7.750 t=0.600
+    note@0 x=594.009 w=13.810
+      glyph noteheadSlashVerticalEnds 594.009,-23.250
+    note@0 x=608.231 w=13.810
+      glyph noteheadSlashVerticalEnds 608.231,-23.250
+    note@0 x=622.454 w=13.810
+      glyph noteheadSlashVerticalEnds 622.454,-23.250
+    note@0 x=636.676 w=13.810
+      glyph noteheadSlashVerticalEnds 636.676,-23.250
+    bar x=655.486 w=9.600
+      line  655.786,-38.750 -> 655.786,-7.750 t=0.600
+      line  661.486,-38.750 -> 661.486,-7.750 t=4.000
+    timeSignature x=673.486 w=13.038
+      glyph timeSigCommon 673.486,-23.250
+system 1 width=703.419 originY=147.345
+  staff 0 originY=103.520
+    staffline 15.000,-7.750 -> 688.419,-7.750 t=0.700
+    staffline 15.000,-15.500 -> 688.419,-15.500 t=0.700
+    staffline 15.000,-23.250 -> 688.419,-23.250 t=0.700
+    staffline 15.000,-31.000 -> 688.419,-31.000 t=0.700
+    staffline 15.000,-38.750 -> 688.419,-38.750 t=0.700
+    beam   58.261,-63.937 -> 107.791,-63.937 t=3.875
+    beam   142.027,-63.937 -> 165.387,-63.937 t=3.875
+    beam   164.787,-58.125 -> 160.387,-58.125 t=3.875
+    beam   200.913,21.313 -> 223.133,21.313 t=3.875
+    beam   200.913,15.500 -> 211.723,15.500 t=3.875
+    beam   300.569,-44.562 -> 314.269,-48.437 t=3.875
+    beam   343.671,-44.562 -> 357.371,-48.437 t=3.875
+    beam   383.581,-63.937 -> 408.091,-67.812 t=3.875
+    beam   396.681,-60.291 -> 408.091,-62.000 t=3.875
+    beam   418.301,-63.937 -> 442.811,-67.812 t=3.875
+    beam   431.401,-60.291 -> 442.811,-62.000 t=3.875
+    beam   475.423,-63.937 -> 492.333,-63.937 t=3.875
+    beam   475.423,-58.125 -> 492.333,-58.125 t=3.875
+    beam   508.043,-60.062 -> 541.263,-63.937 t=3.875
+    beam   524.353,-56.222 -> 541.263,-58.125 t=3.875
+    title x=0.000 w=0.000
+      text  15.000,-86.850 size=21.000 "This translates to:"
+    clef x=15.000 w=24.051
+      glyph gClef 20.000,-15.500
+    note@-8,-4,-1,1,3 x=49.051 w=30.000
+      glyph noteheadBlack 49.051,7.750
+      glyph noteheadBlack 49.051,-7.750
+      glyph noteheadBlack 49.051,-19.375
+      glyph noteheadBlack 49.051,-27.125
+      glyph noteheadBlack 49.051,-34.875
+      line  47.051,7.750 -> 60.861,7.750 t=0.700
+      line  47.051,0.000 -> 60.861,0.000 t=0.700
+      line  58.561,6.975 -> 58.561,-65.875 t=0.600
+    note@-8,-4,-1,1,3 x=65.361 w=30.000
+      glyph noteheadBlack 65.361,7.750
+      glyph noteheadBlack 65.361,-7.750
+      glyph noteheadBlack 65.361,-19.375
+      glyph noteheadBlack 65.361,-27.125
+      glyph noteheadBlack 65.361,-34.875
+      line  63.361,7.750 -> 77.171,7.750 t=0.700
+      line  63.361,0.000 -> 77.171,0.000 t=0.700
+      line  74.871,6.975 -> 74.871,-65.875 t=0.600
+    note@-8,-4,-1,1,3 x=81.671 w=30.000
+      glyph noteheadBlack 81.671,7.750
+      glyph noteheadBlack 81.671,-7.750
+      glyph noteheadBlack 81.671,-19.375
+      glyph noteheadBlack 81.671,-27.125
+      glyph noteheadBlack 81.671,-34.875
+      line  79.671,7.750 -> 93.481,7.750 t=0.700
+      line  79.671,0.000 -> 93.481,0.000 t=0.700
+      line  91.181,6.975 -> 91.181,-65.875 t=0.600
+    note@-8,-4,-1,1,3 x=97.981 w=30.000
+      glyph noteheadBlack 97.981,7.750
+      glyph noteheadBlack 97.981,-7.750
+      glyph noteheadBlack 97.981,-19.375
+      glyph noteheadBlack 97.981,-27.125
+      glyph noteheadBlack 97.981,-34.875
+      line  95.981,7.750 -> 109.791,7.750 t=0.700
+      line  95.981,0.000 -> 109.791,0.000 t=0.700
+      line  107.491,6.975 -> 107.491,-65.875 t=0.600
+    note@-8,-4,-1,1,3 x=114.291 w=42.426
+      glyph noteheadBlack 114.291,7.750
+      glyph noteheadBlack 114.291,-7.750
+      glyph noteheadBlack 114.291,-19.375
+      glyph noteheadBlack 114.291,-27.125
+      glyph noteheadBlack 114.291,-34.875
+      line  112.291,7.750 -> 126.101,7.750 t=0.700
+      line  112.291,0.000 -> 126.101,0.000 t=0.700
+      line  123.601,6.458 -> 123.601,-62.000 t=1.000
+    note@-8,-4,-1,1,3 x=132.817 w=36.742
+      glyph augmentationDot 145.627,3.875
+      glyph noteheadBlack 132.817,7.750
+      glyph augmentationDot 145.627,-11.625
+      glyph noteheadBlack 132.817,-7.750
+      glyph augmentationDot 145.627,-19.375
+      glyph noteheadBlack 132.817,-19.375
+      glyph augmentationDot 145.627,-27.125
+      glyph noteheadBlack 132.817,-27.125
+      glyph augmentationDot 145.627,-34.875
+      glyph noteheadBlack 132.817,-34.875
+      line  130.817,7.750 -> 144.627,7.750 t=0.700
+      line  130.817,0.000 -> 144.627,0.000 t=0.700
+      line  142.327,6.975 -> 142.327,-65.875 t=0.600
+    note@-8,-4,-1,1,3 x=155.577 w=21.213
+      glyph noteheadBlack 155.577,7.750
+      glyph noteheadBlack 155.577,-7.750
+      glyph noteheadBlack 155.577,-19.375
+      glyph noteheadBlack 155.577,-27.125
+      glyph noteheadBlack 155.577,-34.875
+      line  153.577,7.750 -> 167.387,7.750 t=0.700
+      line  153.577,0.000 -> 167.387,0.000 t=0.700
+      line  165.087,6.975 -> 165.087,-65.875 t=0.600
+    bar x=171.387 w=0.600
+      line  171.687,-38.750 -> 171.687,-7.750 t=0.600
+    note@-5,-1,2,4 x=182.387 w=42.426
+      glyph noteheadBlack 182.387,-3.875
+      glyph noteheadBlack 182.387,-19.375
+      glyph noteheadBlack 182.387,-31.000
+      glyph noteheadBlack 182.387,-38.750
+      line  182.887,-37.458 -> 182.887,23.250 t=1.000
+    note@-5,-1,2,4 x=200.913 w=21.213
+      glyph noteheadBlack 200.913,-3.875
+      glyph noteheadBlack 200.913,-19.375
+      glyph noteheadBlack 200.913,-31.000
+      glyph noteheadBlack 200.913,-38.750
+      line  201.213,-37.975 -> 201.213,21.313 t=0.600
+    note@-5,-1,2,4 x=211.723 w=21.213
+      glyph noteheadBlack 211.723,-3.875
+      glyph noteheadBlack 211.723,-19.375
+      glyph noteheadBlack 211.723,-31.000
+      glyph noteheadBlack 211.723,-38.750
+      line  212.023,-37.975 -> 212.023,21.313 t=0.600
+    note@-5,-1,2,4 x=222.533 w=30.000
+      glyph noteheadBlack 222.533,-3.875
+      glyph noteheadBlack 222.533,-19.375
+      glyph noteheadBlack 222.533,-31.000
+      glyph noteheadBlack 222.533,-38.750
+      line  222.833,-37.975 -> 222.833,21.313 t=0.600
+    note@-6,-4,-2,1,3 x=235.633 w=60.000
+      glyph noteheadHalf 235.633,0.000
+      glyph noteheadHalf 235.633,-7.750
+      glyph noteheadHalf 235.633,-15.500
+      glyph noteheadHalf 235.633,-27.125
+      glyph noteheadHalf 235.633,-34.875
+      line  233.633,0.000 -> 248.003,0.000 t=0.700
+      line  245.503,-1.292 -> 245.503,-62.000 t=1.000
+    bar x=261.833 w=0.600
+      line  262.133,-38.750 -> 262.133,-7.750 t=0.600
+    note@-8,-4,-1,1,3 x=272.833 w=42.426
+      glyph noteheadBlack 272.833,7.750
+      glyph noteheadBlack 272.833,-7.750
+      glyph noteheadBlack 272.833,-19.375
+      glyph noteheadBlack 272.833,-27.125
+      glyph noteheadBlack 272.833,-34.875
+      line  270.833,7.750 -> 284.643,7.750 t=0.700
+      line  270.833,0.000 -> 284.643,0.000 t=0.700
+      line  282.143,6.458 -> 282.143,-62.000 t=1.000
+    note@-2 x=291.359 w=30.000
+      glyph noteheadBlack 291.359,-15.500
+      line  300.869,-16.275 -> 300.869,-46.670 t=0.600
+    note@-1 x=304.459 w=30.000
+      glyph noteheadBlack 304.459,-19.375
+      line  313.969,-20.150 -> 313.969,-50.375 t=0.600
+    note@-8,-4,-1,1,3 x=317.559 w=30.000
+      glyph noteheadBlack 317.559,7.750
+      glyph noteheadBlack 317.559,-7.750
+      glyph noteheadBlack 317.559,-19.375
+      glyph noteheadBlack 317.559,-27.125
+      glyph flag8thUp 326.769,-62.000
+      glyph noteheadBlack 317.559,-34.875
+      line  315.559,7.750 -> 329.369,7.750 t=0.700
+      line  315.559,0.000 -> 329.369,0.000 t=0.700
+      line  326.869,6.458 -> 326.869,-62.000 t=1.000
+    note@-2 x=334.461 w=30.000
+      glyph noteheadBlack 334.461,-15.500
+      line  343.971,-16.275 -> 343.971,-46.670 t=0.600
+    note@-1 x=347.561 w=30.000
+      glyph noteheadBlack 347.561,-19.375
+      line  357.071,-20.150 -> 357.071,-50.375 t=0.600
+    bar x=363.371 w=0.600
+      line  363.671,-38.750 -> 363.671,-7.750 t=0.600
+    note@-5 x=374.371 w=30.000
+      glyph noteheadBlack 374.371,-3.875
+      line  383.881,-4.650 -> 383.881,-65.970 t=0.600
+    note@-5,-1,2,4 x=387.471 w=21.213
+      glyph noteheadBlack 387.471,-3.875
+      glyph noteheadBlack 387.471,-19.375
+      glyph noteheadBlack 387.471,-31.000
+      glyph noteheadBlack 387.471,-38.750
+      line  396.981,-4.650 -> 396.981,-68.041 t=0.600
+    note@-5,-1,2,4 x=398.281 w=21.213
+      glyph noteheadBlack 398.281,-3.875
+      glyph noteheadBlack 398.281,-19.375
+      glyph noteheadBlack 398.281,-31.000
+      glyph noteheadBlack 398.281,-38.750
+      line  407.791,-4.650 -> 407.791,-69.750 t=0.600
+    note@-5 x=409.091 w=30.000
+      glyph noteheadBlack 409.091,-3.875
+      line  418.601,-4.650 -> 418.601,-65.970 t=0.600
+    note@-5,-1,2,4 x=422.191 w=21.213
+      glyph noteheadBlack 422.191,-3.875
+      glyph noteheadBlack 422.191,-19.375
+      glyph noteheadBlack 422.191,-31.000
+      glyph noteheadBlack 422.191,-38.750
+      line  431.701,-4.650 -> 431.701,-68.041 t=0.600
+    note@-5,-1,2,4 x=433.001 w=21.213
+      glyph noteheadBlack 433.001,-3.875
+      glyph noteheadBlack 433.001,-19.375
+      glyph noteheadBlack 433.001,-31.000
+      glyph noteheadBlack 433.001,-38.750
+      line  442.511,-4.650 -> 442.511,-69.750 t=0.600
+    note@-6 x=443.811 w=30.000
+      glyph flag8thUp 453.021,-27.125
+      glyph noteheadBlack 443.811,0.000
+      line  441.811,0.000 -> 455.621,0.000 t=0.700
+      line  453.121,-1.292 -> 453.121,-27.125 t=1.000
+    note@-6,-4,-2,1,3 x=466.213 w=21.213
+      glyph noteheadBlack 466.213,0.000
+      glyph noteheadBlack 466.213,-7.750
+      glyph noteheadBlack 466.213,-15.500
+      glyph noteheadBlack 466.213,-27.125
+      glyph noteheadBlack 466.213,-34.875
+      line  464.213,0.000 -> 478.023,0.000 t=0.700
+      line  475.723,-0.775 -> 475.723,-65.875 t=0.600
+    note@-6,-4,-2,1,3 x=482.523 w=21.213
+      glyph noteheadBlack 482.523,0.000
+      glyph noteheadBlack 482.523,-7.750
+      glyph noteheadBlack 482.523,-15.500
+      glyph noteheadBlack 482.523,-27.125
+      glyph noteheadBlack 482.523,-34.875
+      line  480.523,0.000 -> 494.333,0.000 t=0.700
+      line  492.033,-0.775 -> 492.033,-65.875 t=0.600
+    note@-6 x=498.833 w=30.000
+      glyph noteheadBlack 498.833,0.000
+      line  496.833,0.000 -> 510.643,0.000 t=0.700
+      line  508.343,-0.775 -> 508.343,-62.070 t=0.600
+    note@-6,-4,-2,1,3 x=515.143 w=21.213
+      glyph noteheadBlack 515.143,0.000
+      glyph noteheadBlack 515.143,-7.750
+      glyph noteheadBlack 515.143,-15.500
+      glyph noteheadBlack 515.143,-27.125
+      glyph noteheadBlack 515.143,-34.875
+      line  513.143,0.000 -> 526.953,0.000 t=0.700
+      line  524.653,-0.775 -> 524.653,-63.972 t=0.600
+    note@-6,-4,-2,1,3 x=531.453 w=21.213
+      glyph noteheadBlack 531.453,0.000
+      glyph noteheadBlack 531.453,-7.750
+      glyph noteheadBlack 531.453,-15.500
+      glyph noteheadBlack 531.453,-27.125
+      glyph noteheadBlack 531.453,-34.875
+      line  529.453,0.000 -> 543.263,0.000 t=0.700
+      line  540.963,-0.775 -> 540.963,-65.875 t=0.600
+    bar x=547.263 w=0.600
+      line  547.563,-38.750 -> 547.563,-7.750 t=0.600
+    note@-6,-4,-2,1,3 x=558.263 w=84.853
+      glyph noteheadWhole 558.263,0.000
+      glyph noteheadWhole 558.263,-7.750
+      glyph noteheadWhole 558.263,-15.500
+      glyph noteheadWhole 558.263,-27.125
+      glyph noteheadWhole 558.263,-34.875
+      line  556.263,0.000 -> 575.248,0.000 t=0.700
+    bar x=595.315 w=0.600
+      line  595.615,-38.750 -> 595.615,-7.750 t=0.600
+    note@-6,-4,-2,1,3 x=606.315 w=42.426
+      glyph noteheadBlack 606.315,0.000
+      glyph noteheadBlack 606.315,-7.750
+      glyph noteheadBlack 606.315,-15.500
+      glyph noteheadBlack 606.315,-27.125
+      glyph noteheadBlack 606.315,-34.875
+      line  604.315,0.000 -> 618.125,0.000 t=0.700
+      line  615.625,-1.292 -> 615.625,-62.000 t=1.000
+    note@-6,-4,-2,1,3 x=624.841 w=42.426
+      glyph noteheadBlack 624.841,0.000
+      glyph noteheadBlack 624.841,-7.750
+      glyph noteheadBlack 624.841,-15.500
+      glyph noteheadBlack 624.841,-27.125
+      glyph noteheadBlack 624.841,-34.875
+      line  622.841,0.000 -> 636.651,0.000 t=0.700
+      line  634.151,-1.292 -> 634.151,-62.000 t=1.000
+    note@-6,-4,-2,1,3 x=643.367 w=42.426
+      glyph noteheadBlack 643.367,0.000
+      glyph noteheadBlack 643.367,-7.750
+      glyph noteheadBlack 643.367,-15.500
+      glyph noteheadBlack 643.367,-27.125
+      glyph noteheadBlack 643.367,-34.875
+      line  641.367,0.000 -> 655.177,0.000 t=0.700
+      line  652.677,-1.292 -> 652.677,-62.000 t=1.000
+    note@-6,-4,-2,1,3 x=661.893 w=42.426
+      glyph noteheadBlack 661.893,0.000
+      glyph noteheadBlack 661.893,-7.750
+      glyph noteheadBlack 661.893,-15.500
+      glyph noteheadBlack 661.893,-27.125
+      glyph noteheadBlack 661.893,-34.875
+      line  659.893,0.000 -> 673.703,0.000 t=0.700
+      line  671.203,-1.292 -> 671.203,-62.000 t=1.000
+    bar x=680.419 w=9.600
+      line  680.719,-38.750 -> 680.719,-7.750 t=0.600
+      line  686.419,-38.750 -> 686.419,-7.750 t=4.000
+system 2 width=703.419 originY=288.738
+  staff 0 originY=54.457
+    staffline 15.000,-7.750 -> 688.419,-7.750 t=0.700
+    staffline 15.000,-15.500 -> 688.419,-15.500 t=0.700
+    staffline 15.000,-23.250 -> 688.419,-23.250 t=0.700
+    staffline 15.000,-31.000 -> 688.419,-31.000 t=0.700
+    staffline 15.000,-38.750 -> 688.419,-38.750 t=0.700
+    beam   58.261,-44.562 -> 107.766,-48.437 t=3.875
+    beam   334.041,-44.562 -> 383.545,-48.437 t=3.875
+    beam   491.801,-13.562 -> 639.115,-21.312 t=3.875
+    clef x=15.000 w=24.051
+      glyph gClef 20.000,-15.500
+    note@-2 x=49.051 w=30.000
+      glyph noteheadBlack 49.051,-15.500
+      line  58.561,-16.275 -> 58.561,-46.547 t=0.600
+    note@-1 x=97.956 w=30.000
+      glyph noteheadBlack 97.956,-19.375
+      line  107.466,-20.150 -> 107.466,-50.375 t=0.600
+    note@0 x=146.860 w=42.426
+      glyph noteheadBlack 146.860,-23.250
+      line  147.360,-23.250 -> 147.360,3.875 t=1.000
+    note@5,7 x=216.022 w=60.000
+      glyph noteheadDiamondWhite 216.022,-42.625
+      glyph noteheadDiamondWhite 216.022,-50.375
+      line  214.022,-46.500 -> 225.522,-46.500 t=0.700
+      line  216.522,-49.083 -> 216.522,-15.500 t=1.000
+    bar x=313.831 w=0.600
+      line  314.131,-38.750 -> 314.131,-7.750 t=0.600
+    note@-2 x=324.831 w=30.000
+      glyph noteheadBlack 324.831,-15.500
+      line  334.341,-16.275 -> 334.341,-46.547 t=0.600
+    note@-1 x=373.735 w=30.000
+      glyph noteheadBlack 373.735,-19.375
+      line  383.245,-20.150 -> 383.245,-50.375 t=0.600
+    note@0 x=422.640 w=42.426
+      glyph noteheadBlack 422.640,-23.250
+      line  423.140,-23.250 -> 423.140,3.875 t=1.000
+    note@5 x=491.801 w=30.000
+      glyph noteheadBlack 491.801,-42.625
+      line  492.101,-41.850 -> 492.101,-13.562 t=0.600
+    note@7 x=540.706 w=30.000
+      glyph noteheadBlack 540.706,-50.375
+      line  538.706,-46.500 -> 552.516,-46.500 t=0.700
+      line  541.006,-49.600 -> 541.006,-16.135 t=0.600
+    note@5 x=589.610 w=30.000
+      glyph noteheadBlack 589.610,-42.625
+      line  589.910,-41.850 -> 589.910,-18.708 t=0.600
+    note@7 x=638.515 w=30.000
+      glyph noteheadBlack 638.515,-50.375
+      line  636.515,-46.500 -> 650.325,-46.500 t=0.700
+      line  638.815,-49.600 -> 638.815,-21.281 t=0.600
+    bar x=687.419 w=0.600
+      line  687.719,-38.750 -> 687.719,-7.750 t=0.600
+system 3 width=326.752 originY=382.343
+  staff 0 originY=53.182
+    staffline 15.000,-7.750 -> 311.752,-7.750 t=0.700
+    staffline 15.000,-15.500 -> 311.752,-15.500 t=0.700
+    staffline 15.000,-23.250 -> 311.752,-23.250 t=0.700
+    staffline 15.000,-31.000 -> 311.752,-31.000 t=0.700
+    staffline 15.000,-38.750 -> 311.752,-38.750 t=0.700
+    beam   80.028,-29.062 -> 113.113,-25.187 t=3.875
+    beam   80.028,-23.180 -> 113.113,-19.375 t=3.875
+    beam   143.528,-32.937 -> 196.955,-36.812 t=3.875
+    beam   143.528,-27.169 -> 172.870,-29.253 t=3.875
+    clef x=15.000 w=24.051
+      glyph gClef 20.000,-15.500
+    note@-6 x=70.785 w=22.734
+      glyph noteheadXBlack 70.785,0.000
+      line  68.785,0.000 -> 82.628,0.000 t=0.700
+      line  80.328,-0.775 -> 80.328,-30.930 t=0.600
+      text  70.785,28.819 size=17.000 bold "Rock-" +""
+    note@-8 x=103.270 w=21.213
+      glyph noteheadXBlack 103.270,7.750
+      line  101.270,7.750 -> 115.113,7.750 t=0.700
+      line  101.270,0.000 -> 115.113,0.000 t=0.700
+      line  112.813,6.975 -> 112.813,-27.125 t=0.600
+      text  103.270,28.819 size=17.000 bold "y" +""
+    note@-6 x=134.285 w=21.213
+      glyph noteheadXBlack 134.285,0.000
+      line  132.285,0.000 -> 146.128,0.000 t=0.700
+      line  143.828,-0.775 -> 143.828,-34.919 t=0.600
+      text  134.285,28.819 size=17.000 bold "did-" +""
+    note@-6 x=163.027 w=21.213
+      glyph noteheadXBlack 163.027,0.000
+      line  161.027,0.000 -> 174.870,0.000 t=0.700
+      line  172.570,-0.775 -> 172.570,-37.003 t=0.600
+      text  163.027,28.819 size=17.000 bold "nt" +""
+    note@-4 x=187.112 w=30.000
+      glyph noteheadXBlack 187.112,-7.750
+      line  196.655,-8.525 -> 196.655,-38.750 t=0.600
+      text  187.112,28.819 size=17.000 bold "like" +""
+    note@-6 x=217.112 w=21.213
+      glyph flag16thUp 226.355,-27.125
+      glyph noteheadXBlack 217.112,0.000
+      line  215.112,0.000 -> 228.955,0.000 t=0.700
+      line  226.455,-1.292 -> 226.455,-27.125 t=1.000
+      text  217.112,28.819 size=17.000 bold "that" +""
+    rest x=238.326 w=30.000
+      glyph rest8th 238.326,-23.250
+    rest x=268.326 w=42.426
+      glyph restQuarter 268.326,-23.250
+    bar x=310.752 w=0.600
+      line  311.052,-38.750 -> 311.052,-7.750 t=0.600
+tune 2
+bounds  width=700.000 height=154.552 top=-15.000
+systems 1
+system 0 width=700.000 originY=0.000
+  staff 0 originY=101.302
+    staffline 15.000,-7.750 -> 685.000,-7.750 t=0.700
+    staffline 15.000,-15.500 -> 685.000,-15.500 t=0.700
+    staffline 15.000,-23.250 -> 685.000,-23.250 t=0.700
+    staffline 15.000,-31.000 -> 685.000,-31.000 t=0.700
+    staffline 15.000,-38.750 -> 685.000,-38.750 t=0.700
+    title x=0.000 w=0.000
+      text  350.000,-66.742 size=27.000 "S5-3 Overlay Test"
+    clef x=15.000 w=24.051
+      glyph gClef 20.000,-15.500
+    timeSignature x=49.051 w=11.795
+      glyph timeSig4 49.051,-31.000
+      glyph timeSig4 49.051,-15.500
+    note@-6 x=70.846 w=60.000
+      glyph noteheadHalf 70.846,0.000
+      line  68.846,0.000 -> 83.216,0.000 t=0.700
+      line  80.716,-1.292 -> 80.716,-27.125 t=1.000
+    note@-4 x=167.538 w=60.000
+      glyph noteheadHalf 167.538,-7.750
+      line  177.408,-9.042 -> 177.408,-34.875 t=1.000
+    bar x=264.231 w=0.600
+      line  264.531,-38.750 -> 264.531,-7.750 t=0.600
+    note@-2 x=275.231 w=60.000
+      glyph noteheadHalf 275.231,-15.500
+      line  285.101,-16.792 -> 285.101,-42.625 t=1.000
+    bar x=371.923 w=0.600
+      line  372.223,-38.750 -> 372.223,-7.750 t=0.600
+    note@-1 x=382.923 w=60.000
+      glyph noteheadHalf 382.923,-19.375
+      line  392.793,-20.667 -> 392.793,-46.500 t=1.000
+    note@-2 x=490.615 w=60.000
+      glyph noteheadHalf 490.615,-15.500
+      line  500.485,-16.792 -> 500.485,-42.625 t=1.000
+    bar x=587.308 w=0.600
+      line  587.608,-38.750 -> 587.608,-7.750 t=0.600
+    rest x=70.846 w=84.853
+    bar x=264.231 w=0.600
+      line  264.531,-38.750 -> 264.531,-7.750 t=0.600
+    note@-4 x=275.231 w=60.000
+      glyph noteheadHalf 275.231,-7.750
+      line  275.731,-6.458 -> 275.731,19.375 t=1.000
+    note@0 x=382.923 w=60.000
+      glyph noteheadHalf 393.293,-23.250
+      line  393.793,-21.958 -> 393.793,3.875 t=1.000
+    bar x=479.615 w=0.600
+      line  479.915,-38.750 -> 479.915,-7.750 t=0.600
+    rest x=490.615 w=84.853
+    bar x=684.000 w=0.600
+      line  684.300,-38.750 -> 684.300,-7.750 t=0.600
+tune 3
+bounds  width=925.016 height=192.327 top=-15.000
+systems 1
+system 0 width=925.016 originY=0.000
+  staff 0 originY=131.862
+    staffline 15.000,-7.750 -> 685.000,-7.750 t=0.700
+    staffline 15.000,-15.500 -> 685.000,-15.500 t=0.700
+    staffline 15.000,-23.250 -> 685.000,-23.250 t=0.700
+    staffline 15.000,-31.000 -> 685.000,-31.000 t=0.700
+    staffline 15.000,-38.750 -> 685.000,-38.750 t=0.700
+    title x=0.000 w=0.000
+      text  350.000,-97.302 size=27.000 "S5-4 Lyrics"
+      text  685.000,-64.742 size=19.000 italic "Test - from Gonzato guide Ch.2"
+    clef x=15.000 w=24.051
+      glyph gClef 20.000,-15.500
+    timeSignature x=49.051 w=11.795
+      glyph timeSig4 49.051,-31.000
+      glyph timeSig4 49.051,-15.500
+    note@-6 x=81.237 w=42.426
+      glyph noteheadBlack 81.237,0.000
+      line  79.237,0.000 -> 93.047,0.000 t=0.700
+      line  90.547,-1.292 -> 90.547,-27.125 t=1.000
+      text  81.237,24.750 size=17.000 bold "Do" +""
+    note@-5 x=114.898 w=42.426
+      glyph noteheadBlack 114.898,-3.875
+      line  124.208,-5.167 -> 124.208,-31.000 t=1.000
+      text  114.898,24.750 size=17.000 bold "Re" +""
+    note@-4 x=148.559 w=42.426
+      glyph noteheadBlack 148.559,-7.750
+      line  157.869,-9.042 -> 157.869,-34.875 t=1.000
+      text  148.559,24.750 size=17.000 bold "Mi" +""
+    note@-3 x=182.220 w=42.426
+      glyph noteheadBlack 182.220,-11.625
+      line  191.530,-12.917 -> 191.530,-38.750 t=1.000
+      text  182.220,24.750 size=17.000 bold "Fa" +""
+    bar x=215.881 w=0.600
+      line  216.181,-38.750 -> 216.181,-7.750 t=0.600
+    note@-2 x=238.232 w=42.426
+      glyph noteheadBlack 238.232,-15.500
+      line  247.542,-16.792 -> 247.542,-42.625 t=1.000
+      text  238.232,24.750 size=17.000 bold "Sol" +""
+    note@-1 x=271.893 w=42.426
+      glyph noteheadBlack 271.893,-19.375
+      line  281.203,-20.667 -> 281.203,-46.500 t=1.000
+      text  271.893,24.750 size=17.000 bold "La" +""
+    note@0 x=305.554 w=42.426
+      glyph noteheadBlack 305.554,-23.250
+      line  306.054,-23.250 -> 306.054,3.875 t=1.000
+      text  305.554,24.750 size=17.000 bold "Ti" +""
+    note@1 x=339.215 w=42.426
+      glyph noteheadBlack 339.215,-27.125
+      line  339.715,-25.833 -> 339.715,0.000 t=1.000
+      text  339.215,24.750 size=17.000 bold "Do" +""
+    bar x=372.876 w=0.600
+      line  373.176,-38.750 -> 373.176,-7.750 t=0.600
+    note@1 x=394.267 w=42.426
+      glyph noteheadBlack 394.267,-27.125
+      line  394.767,-25.833 -> 394.767,0.000 t=1.000
+      text  394.267,24.750 size=17.000 bold "Do" +""
+    note@0 x=427.928 w=42.426
+      glyph noteheadBlack 427.928,-23.250
+      line  428.428,-23.250 -> 428.428,3.875 t=1.000
+      text  427.928,24.750 size=17.000 bold "Ti" +""
+    note@-1 x=461.589 w=42.426
+      glyph noteheadBlack 461.589,-19.375
+      line  470.899,-20.667 -> 470.899,-46.500 t=1.000
+      text  461.589,24.750 size=17.000 bold "La" +""
+    note@-2 x=495.250 w=42.426
+      glyph noteheadBlack 495.250,-15.500
+      line  504.560,-16.792 -> 504.560,-42.625 t=1.000
+      text  495.250,24.750 size=17.000 bold "Sol" +""
+    bar x=528.911 w=0.600
+      line  529.211,-38.750 -> 529.211,-7.750 t=0.600
+    note@-3 x=549.356 w=42.426
+      glyph noteheadBlack 549.356,-11.625
+      line  558.666,-12.917 -> 558.666,-38.750 t=1.000
+      text  549.356,24.750 size=17.000 bold "Fa" +""
+    note@-4 x=583.017 w=42.426
+      glyph noteheadBlack 583.017,-7.750
+      line  592.327,-9.042 -> 592.327,-34.875 t=1.000
+      text  583.017,24.750 size=17.000 bold "Mi" +""
+    note@-5 x=616.678 w=42.426
+      glyph noteheadBlack 616.678,-3.875
+      line  625.988,-5.167 -> 625.988,-31.000 t=1.000
+      text  616.678,24.750 size=17.000 bold "Re" +""
+    note@-6 x=650.339 w=42.426
+      glyph noteheadBlack 650.339,0.000
+      line  648.339,0.000 -> 662.149,0.000 t=0.700
+      line  659.649,-1.292 -> 659.649,-27.125 t=1.000
+      text  650.339,24.750 size=17.000 bold "Do" +""
+    bar x=684.000 w=0.600
+      line  684.300,-38.750 -> 684.300,-7.750 t=0.600
+tune 4
+bounds  width=700.620 height=290.204 top=-15.000
+systems 2
+system 0 width=700.620 originY=0.000
+  staff 0 originY=123.697
+    staffline 15.000,-7.750 -> 685.620,-7.750 t=0.700
+    staffline 15.000,-15.500 -> 685.620,-15.500 t=0.700
+    staffline 15.000,-23.250 -> 685.620,-23.250 t=0.700
+    staffline 15.000,-31.000 -> 685.620,-31.000 t=0.700
+    staffline 15.000,-38.750 -> 685.620,-38.750 t=0.700
+    title x=0.000 w=0.000
+      text  350.000,-89.137 size=27.000 "S5-5 Vocals"
+    clef x=15.000 w=24.051
+      glyph gClef 20.000,-15.500
+    keySignature x=49.051 w=6.750
+      glyph accidentalFlat 49.051,-23.250
+    timeSignature x=65.801 w=13.038
+      glyph timeSigCutCommon 65.801,-23.250
+    note@0 x=108.683 w=42.426
+      glyph noteheadBlack 108.683,-23.250
+      line  109.183,-23.250 -> 109.183,3.875 t=1.000
+      text  108.683,24.750 size=17.000 bold "Close" +""
+    note@-1 x=146.534 w=42.426
+      glyph noteheadBlack 146.534,-19.375
+      line  155.844,-20.667 -> 155.844,-46.500 t=1.000
+      text  146.534,24.750 size=17.000 bold "your" +""
+    bar x=174.212 w=18.100
+      glyph augmentationDot 189.212,-27.125
+      glyph augmentationDot 189.212,-19.375
+      line  180.212,-38.750 -> 180.212,-7.750 t=4.000
+      line  186.512,-38.750 -> 186.512,-7.750 t=0.600
+    note@-2 x=215.321 w=60.000
+      glyph noteheadHalf 215.321,-15.500
+      line  225.191,-16.792 -> 225.191,-42.625 t=1.000
+      text  220.506,-59.577 size=16.000 "Gm"
+      text  215.321,24.750 size=17.000 bold "eyes" +""
+    note@-1 x=254.463 w=42.426
+      glyph noteheadBlack 254.463,-19.375
+      line  263.773,-20.667 -> 263.773,-46.500 t=1.000
+      text  254.463,24.750 size=17.000 bold "and" +""
+    note@0 x=282.140 w=42.426
+      glyph noteheadBlack 282.140,-23.250
+      line  282.640,-23.250 -> 282.640,3.875 t=1.000
+      text  282.140,24.750 size=17.000 bold "I'll" +""
+    bar x=309.817 w=0.600
+      line  310.117,-38.750 -> 310.117,-7.750 t=0.600
+    note@1 x=334.544 w=42.426
+      glyph noteheadBlack 334.544,-27.125
+      line  335.044,-25.833 -> 335.044,0.000 t=1.000
+      text  339.449,-59.577 size=16.000 "C7"
+      text  334.544,24.750 size=17.000 bold "kiss" +""
+    note@2 x=366.042 w=60.000
+      glyph noteheadHalf 366.042,-31.000
+      line  366.542,-29.708 -> 366.542,-3.875 t=1.000
+      text  366.042,24.750 size=17.000 bold "you," +""
+    note@3 x=405.184 w=42.426
+      glyph noteheadBlack 405.184,-34.875
+      line  405.684,-33.583 -> 405.684,-7.750 t=1.000
+      text  405.184,24.750 size=17.000 bold "to-" +""
+    bar x=432.861 w=0.600
+      line  433.161,-38.750 -> 433.161,-7.750 t=0.600
+    note@4 x=461.806 w=60.000
+      glyph noteheadHalf 461.806,-38.750
+      line  462.306,-37.458 -> 462.306,-11.625 t=1.000
+      text  466.991,-59.577 size=16.000 "F"
+      text  461.806,24.750 size=17.000 bold "mor-" +""
+    note@4 x=500.948 w=42.426
+      glyph noteheadBlack 500.948,-38.750
+      line  501.448,-37.458 -> 501.448,-11.625 t=1.000
+      text  500.948,24.750 size=17.000 bold "row" +""
+    note@3 x=528.625 w=42.426
+      glyph noteheadBlack 528.625,-34.875
+      line  529.125,-33.583 -> 529.125,-7.750 t=1.000
+      text  528.625,24.750 size=17.000 bold "I'll" +""
+    bar x=556.302 w=0.600
+      line  556.602,-38.750 -> 556.602,-7.750 t=0.600
+    note@2 x=583.381 w=42.426
+      glyph noteheadBlack 583.381,-31.000
+      line  583.881,-29.708 -> 583.881,-3.875 t=1.000
+      text  588.286,-59.577 size=16.000 "Dm"
+      text  583.381,24.750 size=17.000 bold "miss" +""
+    note@-1 x=617.801 w=60.000
+      glyph noteheadHalf 617.801,-19.375
+      line  627.671,-20.667 -> 627.671,-46.500 t=1.000
+      text  617.801,24.750 size=17.000 bold "you;" +""
+    note@2 x=656.943 w=42.426
+      glyph noteheadBlack 656.943,-31.000
+      line  657.443,-29.708 -> 657.443,-3.875 t=1.000
+      text  656.943,24.750 size=17.000 bold "re-" +""
+    bar x=684.620 w=0.600
+      line  684.920,-38.750 -> 684.920,-7.750 t=0.600
+system 1 width=700.620 originY=154.162
+  staff 0 originY=75.577
+    staffline 15.000,-7.750 -> 685.620,-7.750 t=0.700
+    staffline 15.000,-15.500 -> 685.620,-15.500 t=0.700
+    staffline 15.000,-23.250 -> 685.620,-23.250 t=0.700
+    staffline 15.000,-31.000 -> 685.620,-31.000 t=0.700
+    staffline 15.000,-38.750 -> 685.620,-38.750 t=0.700
+    tie  459.816,-10.850 -> 559.861,-10.850 bulge=17.050
+    clef x=15.000 w=24.051
+      glyph gClef 20.000,-15.500
+    keySignature x=49.051 w=6.750
+      glyph accidentalFlat 49.051,-23.250
+    note@2 x=86.582 w=60.000
+      glyph noteheadHalf 86.582,-31.000
+      line  87.082,-29.708 -> 87.082,-3.875 t=1.000
+      text  91.767,-59.577 size=16.000 "B♭"
+      text  86.582,24.750 size=17.000 bold "mem-" +""
+    note@2 x=150.962 w=42.426
+      glyph noteheadBlack 150.962,-31.000
+      line  151.462,-29.708 -> 151.462,-3.875 t=1.000
+      text  150.962,24.750 size=17.000 bold "ber" +""
+    note@1 x=196.484 w=42.426
+      glyph noteheadBlack 196.484,-27.125
+      line  196.984,-25.833 -> 196.984,0.000 t=1.000
+      text  196.484,24.750 size=17.000 bold "I'll" +""
+    bar x=242.007 w=0.600
+      line  242.307,-38.750 -> 242.307,-7.750 t=0.600
+    note@0 x=265.898 w=60.000
+      glyph noteheadHalf 265.898,-23.250
+      line  266.398,-23.250 -> 266.398,3.875 t=1.000
+      text  271.083,-59.577 size=16.000 "Gm"
+      text  265.898,24.750 size=17.000 bold "al-" +""
+    note@-2 x=330.277 w=42.426
+      glyph noteheadBlack 330.277,-15.500
+      line  339.587,-16.792 -> 339.587,-42.625 t=1.000
+      text  330.277,24.750 size=17.000 bold "ways" +""
+    note@-3 x=375.800 w=42.426
+      glyph noteheadBlack 375.800,-11.625
+      line  385.110,-12.917 -> 385.110,-38.750 t=1.000
+      text  375.800,24.750 size=17.000 bold "be" +""
+    bar x=421.323 w=0.600
+      line  421.623,-38.750 -> 421.623,-7.750 t=0.600
+    note@-2 x=453.816 w=84.853
+      glyph noteheadWhole 453.816,-15.500
+      text  461.308,-59.577 size=16.000 "E♭"
+      text  453.816,24.750 size=17.000 bold "true._" +""
+    bar x=544.861 w=0.600
+      line  545.161,-38.750 -> 545.161,-7.750 t=0.600
+    note@-2 x=555.861 w=60.000
+      glyph noteheadHalf 555.861,-15.500
+      line  565.731,-16.792 -> 565.731,-42.625 t=1.000
+      text  555.861,24.750 size=17.000 bold " " +""
+    rest x=620.241 w=60.000
+      glyph restHalf 620.241,-23.250
+    bar x=684.620 w=0.600
+      line  684.920,-38.750 -> 684.920,-7.750 t=0.600
+tune 5
+bounds  width=701.465 height=310.874 top=-15.000
+systems 1
+system 0 width=701.465 originY=0.000
+  staff 0 originY=249.702
+    staffline 15.000,-7.750 -> 686.465,-7.750 t=0.700
+    staffline 15.000,-15.500 -> 686.465,-15.500 t=0.700
+    staffline 15.000,-23.250 -> 686.465,-23.250 t=0.700
+    staffline 15.000,-31.000 -> 686.465,-31.000 t=0.700
+    staffline 15.000,-38.750 -> 686.465,-38.750 t=0.700
+    title x=0.000 w=0.000
+      text  350.000,-153.812 size=27.000 "S5-6 Scale"
+      text  350.000,-123.032 size=21.000 "Second Title"
+      text  350.000,-93.252 size=21.000 "Third Title"
+    clef x=15.000 w=24.051
+      glyph gClef 20.000,-15.500
+    timeSignature x=49.051 w=13.038
+      glyph timeSigCommon 49.051,-23.250
+    note@-13 x=80.097 w=42.426
+      glyph noteheadBlack 80.097,27.125
+      line  78.097,23.250 -> 91.907,23.250 t=0.700
+      line  78.097,15.500 -> 91.907,15.500 t=0.700
+      line  78.097,7.750 -> 91.907,7.750 t=0.700
+      line  78.097,0.000 -> 91.907,0.000 t=0.700
+      line  89.407,25.833 -> 89.407,-23.250 t=1.000
+      text  85.002,-64.692 size=16.000 "C,"
+    note@-12 x=107.517 w=42.426
+      glyph noteheadBlack 107.517,23.250
+      line  105.517,23.250 -> 119.327,23.250 t=0.700
+      line  105.517,15.500 -> 119.327,15.500 t=0.700
+      line  105.517,7.750 -> 119.327,7.750 t=0.700
+      line  105.517,0.000 -> 119.327,0.000 t=0.700
+      line  116.827,21.958 -> 116.827,-23.250 t=1.000
+      text  112.422,-64.692 size=16.000 "D,"
+    note@-11 x=134.493 w=42.426
+      glyph noteheadBlack 134.493,19.375
+      line  132.493,15.500 -> 146.303,15.500 t=0.700
+      line  132.493,7.750 -> 146.303,7.750 t=0.700
+      line  132.493,0.000 -> 146.303,0.000 t=0.700
+      line  143.803,18.083 -> 143.803,-23.250 t=1.000
+      text  139.398,-64.692 size=16.000 "E,"
+    note@-10 x=160.577 w=42.426
+      glyph noteheadBlack 160.577,15.500
+      line  158.577,15.500 -> 172.387,15.500 t=0.700
+      line  158.577,7.750 -> 172.387,7.750 t=0.700
+      line  158.577,0.000 -> 172.387,0.000 t=0.700
+      line  169.887,14.208 -> 169.887,-23.250 t=1.000
+      text  165.482,-64.692 size=16.000 "F,"
+    note@-9 x=187.553 w=42.426
+      glyph noteheadBlack 187.553,11.625
+      line  185.553,7.750 -> 199.363,7.750 t=0.700
+      line  185.553,0.000 -> 199.363,0.000 t=0.700
+      line  196.863,10.333 -> 196.863,-23.250 t=1.000
+      text  192.458,-64.692 size=16.000 "G,"
+    note@-8 x=214.973 w=42.426
+      glyph noteheadBlack 214.973,7.750
+      line  212.973,7.750 -> 226.783,7.750 t=0.700
+      line  212.973,0.000 -> 226.783,0.000 t=0.700
+      line  224.283,6.458 -> 224.283,-23.250 t=1.000
+      text  219.878,-64.692 size=16.000 "A,"
+    note@-7 x=241.503 w=42.426
+      glyph noteheadBlack 241.503,3.875
+      line  239.503,0.000 -> 253.313,0.000 t=0.700
+      line  250.813,2.583 -> 250.813,-23.250 t=1.000
+      text  246.408,-64.692 size=16.000 "B,"
+    bar x=267.265 w=0.600
+      line  267.565,-38.750 -> 267.565,-7.750 t=0.600
+    note@-6 x=284.046 w=42.426
+      glyph noteheadBlack 284.046,0.000
+      line  282.046,0.000 -> 295.856,0.000 t=0.700
+      line  293.356,-1.292 -> 293.356,-27.125 t=1.000
+      text  288.951,-64.692 size=16.000 "C"
+    note@-5 x=309.807 w=42.426
+      glyph noteheadBlack 309.807,-3.875
+      line  319.117,-5.167 -> 319.117,-31.000 t=1.000
+      text  314.712,-64.692 size=16.000 "D"
+    note@-4 x=335.568 w=42.426
+      glyph noteheadBlack 335.568,-7.750
+      line  344.878,-9.042 -> 344.878,-34.875 t=1.000
+      text  340.473,-64.692 size=16.000 "E"
+    note@-3 x=361.330 w=42.426
+      glyph noteheadBlack 361.330,-11.625
+      line  370.640,-12.917 -> 370.640,-38.750 t=1.000
+      text  366.235,-64.692 size=16.000 "F"
+    note@-2 x=387.091 w=42.426
+      glyph noteheadBlack 387.091,-15.500
+      line  396.401,-16.792 -> 396.401,-42.625 t=1.000
+      text  391.996,-64.692 size=16.000 "G"
+    note@-1 x=412.852 w=42.426
+      glyph noteheadBlack 412.852,-19.375
+      line  422.162,-20.667 -> 422.162,-46.500 t=1.000
+      text  417.757,-64.692 size=16.000 "A"
+    note@0 x=438.614 w=42.426
+      glyph noteheadBlack 438.614,-23.250
+      line  439.114,-23.250 -> 439.114,3.875 t=1.000
+      text  443.519,-64.692 size=16.000 "B"
+    bar x=464.375 w=0.600
+      line  464.675,-38.750 -> 464.675,-7.750 t=0.600
+    note@1 x=479.375 w=42.426
+      glyph noteheadBlack 479.375,-27.125
+      line  479.875,-25.833 -> 479.875,0.000 t=1.000
+      text  484.280,-64.692 size=16.000 "c"
+    note@2 x=505.136 w=42.426
+      glyph noteheadBlack 505.136,-31.000
+      line  505.636,-29.708 -> 505.636,-3.875 t=1.000
+      text  510.041,-64.692 size=16.000 "d"
+    note@3 x=530.898 w=42.426
+      glyph noteheadBlack 530.898,-34.875
+      line  531.398,-33.583 -> 531.398,-7.750 t=1.000
+      text  535.803,-64.692 size=16.000 "e"
+    note@4 x=556.659 w=42.426
+      glyph noteheadBlack 556.659,-38.750
+      line  557.159,-37.458 -> 557.159,-11.625 t=1.000
+      text  561.564,-64.692 size=16.000 "f"
+    note@5 x=582.420 w=42.426
+      glyph noteheadBlack 582.420,-42.625
+      line  582.920,-41.333 -> 582.920,-15.500 t=1.000
+      text  587.325,-64.692 size=16.000 "g"
+    note@6 x=608.182 w=42.426
+      glyph noteheadBlack 608.182,-46.500
+      line  606.182,-46.500 -> 619.992,-46.500 t=0.700
+      line  608.682,-45.208 -> 608.682,-19.375 t=1.000
+      text  613.087,-64.692 size=16.000 "a"
+    note@7 x=633.943 w=42.426
+      glyph noteheadBlack 633.943,-50.375
+      line  631.943,-46.500 -> 645.753,-46.500 t=0.700
+      line  634.443,-49.083 -> 634.443,-23.250 t=1.000
+      text  638.848,-64.692 size=16.000 "b"
+    note@8 x=659.704 w=42.426
+      glyph noteheadBlack 659.704,-54.250
+      line  657.704,-54.250 -> 671.514,-54.250 t=0.700
+      line  657.704,-46.500 -> 671.514,-46.500 t=0.700
+      line  660.204,-52.958 -> 660.204,-23.250 t=1.000
+      text  664.609,-64.692 size=16.000 "c'"
+    bar x=685.465 w=0.600
+      line  685.765,-38.750 -> 685.765,-7.750 t=0.600

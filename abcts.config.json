@@ -1,0 +1,5 @@
+{
+  "corpus": "../abcjs-corpus/fixtures",
+  "goldens": "../abcjs-corpus/golden",
+  "abcjsRef": "../abcjs-reference/abcjs-6.7.3"
+}

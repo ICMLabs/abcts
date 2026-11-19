@@ -1,0 +1,114 @@
+%%abcts shapes neither corpus writes, swept through both engines one at a time. Two of
+%%abcts these are rules; four are open rows, measured through abcjs 6.7.0 and NOT built:
+%%abcts   X:4  !trill!z4     BUILT. A rest takes its decorations like any element, after
+%%abcts                      its own glyph — and X:9 is the MULTIMEASURE case, which is a
+%%abcts                      SECOND call with its own box. One shared call, whose box has
+%%abcts                      to be invented, took three of that ladder's rungs off exact.
+%%abcts   X:5  {g}z2         BUILT, on two terms neither of which was guessable from the
+%%abcts                      page width: the grace group's own WIDTH is left ink on a rest
+%%abcts                      exactly as on a note, and the slur's far anchor is the rest's
+%%abcts                      declared PITCH — its box's midpoint — not where its glyph is
+%%abcts                      drawn. Printing a graced note's fields beside a graced rest
+%%abcts                      (`left=10.00` against `left=0.00`) is what named the first.
+%%abcts        ⚠️ AND abcjs ITSELF WRITES `M NaN` for the grace flag on `{g}x2` — a bug of
+%%abcts        its own, and the one shape here that byte parity could reach only by
+%%abcts        reproducing a NaN. See Docs/ABCJS-DIFFERENCES.md.
+%%abcts   X:6  [K:G] mid-bar BUILT — it prints where it stands, on the same index the
+%%abcts                      meter and the clef beside it already used.
+%%abcts   X:7  [M:2/4] mid-bar BUILT — any NON-NOTE element ends the beam, and an inline
+%%abcts                      field is one. Ours beamed all four notes as a run.
+X:1
+T:a decoration on a barline, drawn after the barline's own rule
+L:1/8
+K:C
+!fermata!|CDEF|
+
+X:2
+T:a tie into a rest, which never closes and runs off the line
+L:1/8
+K:C
+C-z C|
+
+X:3
+T:the same tie with no rest, which does close
+L:1/8
+K:C
+C-C C|
+
+X:4
+T:a decoration on a rest
+L:1/8
+K:C
+!trill!z4 C4|
+
+X:5
+T:a grace group on a rest
+L:1/8
+K:C
+{g}z2 C2|
+
+X:6
+T:an inline key change mid-measure
+L:1/8
+K:C
+CD[K:G]EF|
+
+X:7
+T:an inline meter change mid-measure
+L:1/8
+K:C
+CD[M:2/4]EF|
+
+X:8
+T:a decoration on a barline that opens a measure
+L:1/8
+K:C
+CDEF|!fermata!|GABc|
+
+X:9
+T:a decorated multimeasure rest, whose count comes between bar and mark
+L:1/8
+K:C
+!fermata!Z2 C4|
+
+X:10
+T:a multimeasure rest with no decoration at all
+L:1/8
+K:C
+Z2 C4|
+
+X:11
+T:an arpeggio on a barline, which abcjs parses and does not draw
+L:1/8
+K:C
+[CEG]!arpeggio!|C4!arpeggio!|D4|
+
+X:12
+T:an arpeggio on a rest, whose min and max pitch are one
+L:1/8
+K:C
+!arpeggio!z4 !arpeggio!C4|
+
+X:13
+T:a duration no notehead and dots can spell, which is still drawn
+L:1/8
+K:C
+C17 D17|
+
+X:14
+T:the breve boundary either side of it
+L:1/8
+K:C
+C16 D8|
+
+X:15
+T:a note longer than a breve, which abcjs marks with a debug string
+L:1/8
+K:C
+C32 D32|
+
+X:16
+T:a note shorter than a 64th, whose flag table has run out
+L:1/8
+K:C
+C/16 D/16 C/8 D/8|

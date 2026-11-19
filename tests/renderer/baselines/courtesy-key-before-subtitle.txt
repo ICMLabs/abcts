@@ -1,0 +1,70 @@
+tune 0
+bounds  width=700.000 height=351.380 top=-15.000
+systems 3
+system 0 width=700.000 originY=0.000
+  staff 0 originY=105.795
+    staffline 15.000,-7.750 -> 685.000,-7.750 t=0.700
+    staffline 15.000,-15.500 -> 685.000,-15.500 t=0.700
+    staffline 15.000,-23.250 -> 685.000,-23.250 t=0.700
+    staffline 15.000,-31.000 -> 685.000,-31.000 t=0.700
+    staffline 15.000,-38.750 -> 685.000,-38.750 t=0.700
+    title x=0.000 w=0.000
+      text  350.000,-71.235 size=27.000 "Main"
+    clef x=15.000 w=24.051
+      glyph gClef 20.000,-15.500
+    keySignature x=49.051 w=24.250
+      glyph accidentalFlat 49.051,-23.250
+      glyph accidentalFlat 57.801,-34.875
+      glyph accidentalFlat 66.551,-19.375
+    timeSignature x=83.301 w=11.795
+      glyph timeSig3 84.331,-31.000
+      glyph timeSig4 83.301,-15.500
+    note@-2 x=105.096 w=30.000
+      glyph flag8thUp 114.306,-42.625
+      glyph noteheadBlack 105.096,-15.500
+      line  114.406,-16.792 -> 114.406,-42.625 t=1.000
+    bar x=652.450 w=0.600
+      line  652.750,-38.750 -> 652.750,-7.750 t=0.600
+    keySignature x=663.450 w=21.550
+      glyph accidentalNatural 663.450,-34.875
+      glyph accidentalNatural 670.850,-19.375
+      glyph accidentalFlat 678.250,-23.250
+system 1 width=700.000 originY=140.450
+  staff 0 originY=57.675
+    staffline 15.000,-7.750 -> 685.000,-7.750 t=0.700
+    staffline 15.000,-15.500 -> 685.000,-15.500 t=0.700
+    staffline 15.000,-23.250 -> 685.000,-23.250 t=0.700
+    staffline 15.000,-31.000 -> 685.000,-31.000 t=0.700
+    staffline 15.000,-38.750 -> 685.000,-38.750 t=0.700
+    clef x=15.000 w=24.051
+      glyph gClef 20.000,-15.500
+    keySignature x=49.051 w=21.550
+      glyph accidentalFlat 49.051,-23.250
+      glyph accidentalNatural 57.801,-34.875
+      glyph accidentalNatural 65.201,-19.375
+    note@0 x=80.601 w=30.000
+      glyph flag8thDown 80.601,3.875
+      glyph noteheadBlack 80.601,-23.250
+      line  81.101,-23.250 -> 81.101,3.875 t=1.000
+    bar x=684.000 w=0.600
+      line  684.300,-38.750 -> 684.300,-7.750 t=0.600
+system 2 width=378.234 originY=237.273
+  staff 0 originY=80.232
+    staffline 15.000,-7.750 -> 108.551,-7.750 t=0.700
+    staffline 15.000,-15.500 -> 108.551,-15.500 t=0.700
+    staffline 15.000,-23.250 -> 108.551,-23.250 t=0.700
+    staffline 15.000,-31.000 -> 108.551,-31.000 t=0.700
+    staffline 15.000,-38.750 -> 108.551,-38.750 t=0.700
+    title x=0.000 w=0.000
+      text  350.000,-86.850 size=21.000 "Sub"
+    clef x=15.000 w=24.051
+      glyph gClef 20.000,-15.500
+    keySignature x=49.051 w=18.500
+      glyph accidentalSharp 49.051,-38.750
+      glyph accidentalSharp 59.301,-27.125
+    note@2 x=77.551 w=30.000
+      glyph flag8thDown 77.551,-3.875
+      glyph noteheadBlack 77.551,-31.000
+      line  78.051,-29.708 -> 78.051,-3.875 t=1.000
+    bar x=107.551 w=0.600
+      line  107.851,-38.750 -> 107.851,-7.750 t=0.600

@@ -1,0 +1,92 @@
+{
+  "name": "abcts",
+  "version": "6.7.3",
+  "description": "Modern TypeScript ABC notation library \u2014 community successor to abcjs",
+  "keywords": [
+    "abc",
+    "abc-notation",
+    "music",
+    "notation",
+    "sheet-music",
+    "score",
+    "svg",
+    "engraving",
+    "midi",
+    "abcjs"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ICMLabs/abcts.git"
+  },
+  "homepage": "https://github.com/ICMLabs/abcts#readme",
+  "bugs": {
+    "url": "https://github.com/ICMLabs/abcts/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/abcts-browser.global.js",
+  "jsdelivr": "./dist/abcts-browser.global.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./renderer": {
+      "types": "./dist/renderer/index.d.ts",
+      "import": "./dist/renderer/index.js",
+      "require": "./dist/renderer/index.cjs"
+    },
+    "./compat": {
+      "types": "./dist/compat/index.d.ts",
+      "import": "./dist/compat/index.js",
+      "require": "./dist/compat/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:corpus": "vitest run tests/corpus",
+    "test:dist": "npm run build && node scripts/zzdist.mjs && MODE=cjs node scripts/zzdist.mjs",
+    "lint": "biome check ./src ./tests",
+    "lint:fix": "biome check --write ./src ./tests",
+    "typecheck": "tsc --noEmit",
+    "baseline": "ABCTS_SNAPSHOT_RECORD=1 vitest run tests/renderer/baseline.test.ts",
+    "parity": "node scripts/parity.mjs",
+    "scale": "npm run build && node scripts/zzscale.mjs",
+    "compare": "node scripts/compare.mjs",
+    "site": "npm run build && node scripts/zzsite.mjs",
+    "glyphs": "node scripts/gen-glyphs.mjs",
+    "glyphs:abcjs": "node scripts/gen-abcjs-glyphs.mjs",
+    "metrics": "node scripts/gen-text-metrics.mjs",
+    "harvest": "node scripts/harvest-abcjs-tests.mjs",
+    "harvest:goldens": "node scripts/harvest-abcjs-goldens.mjs",
+    "harvest:midi": "node scripts/harvest-abcjs-midi.mjs",
+    "harvest:audio": "node scripts/harvest-abcjs-audio.mjs",
+    "gen:audio-controls": "node scripts/gen-audio-controls.mjs",
+    "harvest:chord-grid": "node scripts/harvest-abcjs-chord-grid.mjs",
+    "harvest:timing": "node scripts/harvest-abcjs-timing.mjs",
+    "gen:timing-controls": "node scripts/gen-timing-controls.mjs",
+    "gen:dom-contract": "node scripts/gen-dom-contract.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.4",
+    "@types/node": "^26.1.1",
+    "opentype.js": "^2.0.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.10"
+  },
+  "sideEffects": false,
+  "bin": {
+    "abcts": "./dist/cli.js"
+  }
+}
