@@ -7126,6 +7126,30 @@ class Parser {
           // and belongs to that, not to the note. Treating it as staccato attached a
           // decoration no renderer should draw.
           const nextKind = (tokens[i + 1] as Token | undefined)?.kind
+          /**
+           * ⚠️ **EXCEPT `.-` THEN A SPACE, WHICH IS A SOLID TIE IN STRICT** (`D.- D`).
+           * `getCoreNote` fails on the space at the `.` and again at the `-` — the plain
+           * `addTieToLastNote` wins — and `parseMusic` warns "Unknown character ignored" at
+           * both, which then belong to no element. Measured on abcjs 6.7.3 (sibling
+           * `dotted-tie-space`); ` .-E` after a space keeps its dotted tie. Extended keeps
+           * `D.- D` dotted, as abcm2ps and abc2svg dash it (abcMusicKit `ec2317de`).
+           */
+          if (
+            isStrict(this.mode) &&
+            token.aux === '.' &&
+            nextKind === 'tie' &&
+            // ` .- ` after a space is read by the note's own whitespace loop: dotted
+            // (`abcjs-visual-transpose-output-03`, `D .- D`).
+            !/[ \t]/.test(this.src[token.start - 1] ?? '') &&
+            /^[ \t\r\n]?$/.test(this.src[token.start + 2] ?? '')
+          ) {
+            for (const at of [token.start, token.start + 1])
+              this.warn('unknown-character', 'unknown character ignored', sourceRange(at, at + 1))
+            builder.unreadable.push(sourceRange(token.start, token.start + 2))
+            ignoredSinceNote = true
+            i++
+            break
+          }
           const dotsAMark = token.aux === '.' && (nextKind === 'lparen' || nextKind === 'tie')
           // …AND THE DOT IS NOT DISCARDED, IT IS THE CURVE'S STYLE — see
           // `Note.tieDotted`. It was read here and thrown away, so `.- ` and `-` drew the

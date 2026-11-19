@@ -153,20 +153,10 @@
 
 
 export const OPEN = {
-  /**
-   * ⚠️ **`dotted-tie-space` — OPENED 2026-11-18 by the abcjs 6.7.3 re-harvest, NOT by 6.7.3.**
-   * The sibling fixture arrived 2026-10-17 after this oracle was
-   * last harvested. abcjs reads `D.- D` — `.-` then a SPACE — as a SOLID tie and warns
-   * "Unknown character ignored" at both characters, which then belong to no element; ` .-E`
-   * after a space keeps a dotted tie. Ours dots `D.- D` and hands the `.-` to the next note's
-   * span. The same row is red on `svg-bytes-sibling` (not ratcheted there).
-   */
-  lines: ["sib/dotted-tie-space-tune0"],
-  /** `dotted-tie-space` — see `lines`. */
-  deline: ["sib/dotted-tie-space-tune0", "sib/dotted-tie-space-tune0#breaks"],
+  lines: [] as readonly string[],
+  deline: [] as readonly string[],
   parseOnly: [] as readonly string[],
-  /** `dotted-tie-space` — see `lines`. */
-  parseValues: ["sib/dotted-tie-space-tune0"],
+  parseValues: [] as readonly string[],
   /**
    * ⚠️ **THE ONE ROW LEFT ANYWHERE, AND IT IS THE RULED DIVERGENCE OF §3** —
    * `abcts-rests-and-bars-tune14` is a note longer than a breve, which abcjs marks with a
@@ -174,8 +164,7 @@ export const OPEN = {
    * it). We decline to reproduce an internal error message as music, so the note's
    * `pitches`/`minpitch`/`maxpitch`/`averagepitch` differ by construction.
    */
-  // …and `dotted-tie-space` — see `lines`.
-  renderValues: ["repo/abcts-rests-and-bars-tune14", "sib/dotted-tie-space-tune0"],
+  renderValues: ["repo/abcts-rests-and-bars-tune14"],
   /** `sequence` is keyed by FIXTURE, not tune. Empty since the tie family closed. */
   sequence: [] as readonly string[],
   /** `accessors`: `slug field`. */

@@ -244,6 +244,8 @@ const PASSING: readonly string[] = [
   "sib/spacing-units-tune4",
   "sib/spacing-units-tune5",
   "sib/spacing-units-tune6",
+  // 2026-11-19: `D.- D` is a solid tie with two "Unknown character ignored" in strict.
+  "sib/dotted-tie-space-tune0",
 ];
 
 /**
