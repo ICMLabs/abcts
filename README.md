@@ -6,7 +6,7 @@
 ## Parity status
 
 As of 2026-11-18, abcts matches abcjs 6.7.3 (the reference moved from 6.7.1 that day: ledger-line spacing, `!dacapo!`/`!dacoda!`, whitespace-only lines ending a tune, a lone `-` measurement and `beambr` over rests) on every axis this repo has built a way to
-measure — the **SVG file byte for byte** (headless; the live WebKit and Chrome gates were last run against 6.7.1), the
+measure — the **SVG file byte for byte** (headless, and live in WebKit and Chrome, last run 2026-12-15), the
 **MIDI file byte for byte**, the audio event list and timings, the parse tree, and the whole
 public API surface.
 

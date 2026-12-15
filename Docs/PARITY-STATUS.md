@@ -9,14 +9,14 @@ corpus is still open.
 |---|---|---|
 | Rendering | The SVG file, byte for byte, on 710 corpus tunes rendered headless | **0 differ** (6 declared divergences) |
 | Rendering, wider corpus | The SVG file, byte for byte, on 401 tunes from a second corpus, in five output flavours (plain, with classes, print, stacked, stacked print) | **0 differ** (`dotted-tie-space` closed 2026-11-19) |
-| Rendering, in a browser | abcts and abcjs in the same page, diffed live, in WebKit and in Chrome | **0 of 700** in each (6 declared) — last run against abcjs 6.7.1 |
-| Rendering, under host options | The whole corpus under each of 26 renderer options a host passes (`responsive`, `scale`, `print`, `wrap`, `add_classes`, …) | **5 of 17,966** comparisons — 4 are cases abcjs itself crashes on or draws a debug marker, 1 is a last-digit difference — last run against 6.7.1 |
+| Rendering, in a browser | abcts and abcjs in the same page, diffed live, in WebKit and in Chrome | **0 of 704** in each (6 declared) — run against abcjs 6.7.3 on 2026-12-15 |
+| Rendering, under host options | The whole corpus under each of 26 renderer options a host passes (`responsive`, `scale`, `print`, `wrap`, `add_classes`, …) | **5 of 18,304** comparisons — 4 are cases abcjs itself crashes on or draws a debug marker, 1 is a last-digit difference in a page height — run against 6.7.3 on 2026-12-15 |
 | Glyph placement | Notehead, ledger and stem centres to 0.05px, against abcjs's own SVGs | **0 of 151** |
 | MIDI | The MIDI file, byte for byte | **0 differ** (19 declared divergences) |
 | Audio events and timing | Every note's pitch, start, duration and volume; the playback clock; timing callbacks; the chord accompaniment grid | **0 differ** |
 | Parse and tune object | Every value of every element, source spans, voices, warnings, metadata and the tune accessors | **0 differ**, apart from the rendering divergence below |
 | Public API | abcjs's 64 public symbols | **0 missing** |
-| Test suite | `npm test` | **3,558 of 3,558 pass** |
+| Test suite | `npm test` | **3,567 of 3,569 pass** (2026-12-15); the 2 failures are a missing visual baseline for the corpus tune `wrap-short-voice`, added 2026-12-04, not an abcjs difference |
 
 ## Declared divergences
 
