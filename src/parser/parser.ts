@@ -4719,7 +4719,7 @@ class Parser {
       const builder = this.ensureScore(start)
       // No default to inherit: a `%%setfont` states its own size, and `parseFontSpec`
       // returning the fallback would silently give it the title's.
-      builder.setfont[Number(setfont[1])] = parseFontSpec(setfont[2], 0)
+      builder.setfont[Number(setfont[1])] = parseFontSpec(setfont[2], 0, undefined, isStrict(this.mode))
       return
     }
     const fontDirective = /^(\w+font)\s+(.*)$/.exec(body)
@@ -4738,8 +4738,8 @@ class Parser {
         // `getFontParameter`'s `currentSetting` (`abc_parse_directive.js:159-172, 282-296`).
         const current = builder.fonts[type] ?? DEFAULT_CHANGING_FONTS[type]
         const font = boxable(type)
-          ? parseFontSpec(fontDirective[2], ABC_FONT_DEFAULT_PT[type], current)
-          : { ...parseFontSpec(fontDirective[2], ABC_FONT_DEFAULT_PT[type], current), box: false }
+          ? parseFontSpec(fontDirective[2], ABC_FONT_DEFAULT_PT[type], current, isStrict(this.mode))
+          : { ...parseFontSpec(fontDirective[2], ABC_FONT_DEFAULT_PT[type], current, isStrict(this.mode)), box: false }
         /**
          * …**AND abcjs SAYS SO OUT LOUD**: `warn("This font style doesn't support \"box\"",
          * str, position)` where `str` is the directive's BODY and `position` is 0
@@ -8967,6 +8967,14 @@ function parseFontSpec(
   spec: string,
   defaultPt: number = DEFAULT_VOCALFONT_PT,
   current?: LyricFont,
+  /**
+   * **A POSTSCRIPT FACE OVERRIDES THE MODIFIERS, IN abcjs.** `getFontParameter` returns
+   * the translated font's OWN weight and style whenever `fontTranslation(face)` knows the
+   * face, so `Times bold 20` draws `font-weight="normal"` while `Helvetica bold 20` draws
+   * bold (`abc_parse_directive.js:288-298`). Measured 2026-12-14 against abcjs 6.7.3's SVG
+   * on `%%titlefont`, `%%composerfont`, `%%gchordfont` and `%%vocalfont`. Strict only.
+   */
+  strict = false,
 ): LyricFont {
   // `box` may follow the size — `%%gchordfont Arial 10 box`. abcjs accepts it on eleven of
   // the font types (`fontTypeCanHaveBox`, `abc_parse_directive.js:60`) and it draws a frame
@@ -9004,6 +9012,14 @@ function parseFontSpec(
   if (current !== undefined && face.replace(/^\*\s*/, '') === '' && modifiers.trim() === '' && sizeMatch !== null)
     return { ...current, size, box: boxed }
   const translated = POSTSCRIPT_FONTS[face === '' ? (current?.face ?? '') : face]
+  if (strict && translated !== undefined)
+    return {
+      face: translated.face,
+      size,
+      bold: translated.bold === true,
+      italic: translated.italic === true,
+      box: boxed,
+    }
   return {
     face: translated?.face ?? (face === '' ? (current?.face ?? '') : face),
     size,

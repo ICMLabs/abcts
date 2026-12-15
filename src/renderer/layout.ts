@@ -6696,6 +6696,7 @@ function noteText(
   // ⚠️ **`hidden` DROPS THE MARK, IT DOES NOT MOVE IT** — `if (pos2 !== 'hidden')` guards
   // the `addCentered` outright, so the element is never built and takes no lane, no width
   // and no room (`add-chord.js:108`).
+  const chordFrom = texts.length
   if (event.chordSymbol !== null && chordAt !== 'hidden') {
     // `%%gchordfont`'s size, in POINTS, converted the way abcjs converts every font:
     // `Math.round(size * 4 / 3)` (`get-font-and-attr.js:29`). Its default is Helvetica 12,
@@ -6840,11 +6841,15 @@ function noteText(
   // first, "because we place them from bottom to top" (`add-chord.js:39-42`). Measuring
   // `"^top\nbottom"` whole made it 1.19px too tall, and `"<a""<b"` came out in source order.
   const groups: ReturnType<typeof annotationOf>[][] = []
-  for (const a of event.annotations.map(annotationOf)) {
+  /** Where each group was first written, for placing the chord symbol among them below. */
+  const groupStarts: number[] = []
+  for (const [i, a] of event.annotations.map(annotationOf).entries()) {
     const rows = a.text.split('\n').map((text) => ({ ...a, text }))
     const joined = a.where === 'relative' ? undefined : groups.find((g) => g[0]?.where === a.where)
-    if (joined === undefined) groups.push(rows)
-    else joined.push(...rows)
+    if (joined === undefined) {
+      groups.push(rows)
+      groupStarts.push(event.annotationSourceRanges[i]?.start ?? Number.POSITIVE_INFINITY)
+    } else joined.push(...rows)
   }
   const annotations = groups.flatMap((g) => g.reverse())
   const above = annotations.filter((a) => a.where === 'above')
@@ -6903,8 +6908,8 @@ function noteText(
       x: headX,
       y: stepToY(lane),
       size,
-      bold: false,
-      italic: false,
+      bold: SCORE_FONTS.annotationfont?.bold === true,
+      italic: SCORE_FONTS.annotationfont?.italic === true,
       // `%%annotationfont Times-Roman 15 box` NAMES ITS FACE, exactly as `%%gchordfont`
       // does one branch up — `getFontAndAttr` reads the whole object, not just the size.
       ...faceOf('annotationfont'),
@@ -6949,8 +6954,8 @@ function noteText(
       x: headX,
       y,
       size,
-      bold: false,
-      italic: false,
+      bold: SCORE_FONTS.annotationfont?.bold === true,
+      italic: SCORE_FONTS.annotationfont?.italic === true,
       role: 'chordBelow',
       dataName: 'annotation',
       font: 'annotationfont',
@@ -7012,8 +7017,8 @@ function noteText(
         x: headX - roomTaken,
         y: stepToY(averageStep),
         size,
-        bold: false,
-        italic: false,
+        bold: SCORE_FONTS.annotationfont?.bold === true,
+        italic: SCORE_FONTS.annotationfont?.italic === true,
         /**
          * `relative.js:52` passes `centerVertically: params.centerVertically`, and
          * `RelativeElement` sets that TRUE for a `type: "text"` that HAS a pitch
@@ -7045,8 +7050,8 @@ function noteText(
         x: headX + roomTakenRight,
         y: stepToY(averageStep),
         size,
-        bold: false,
-        italic: false,
+        bold: SCORE_FONTS.annotationfont?.bold === true,
+        italic: SCORE_FONTS.annotationfont?.italic === true,
         /**
          * `relative.js:52` passes `centerVertically: params.centerVertically`, and
          * `RelativeElement` sets that TRUE for a `type: "text"` that HAS a pitch
@@ -7085,8 +7090,8 @@ function noteText(
       x: headX + a.dx / UNIT_PX,
       y,
       size: fontSizeOf('annotationfont'),
-      bold: false,
-      italic: false,
+      bold: SCORE_FONTS.annotationfont?.bold === true,
+      italic: SCORE_FONTS.annotationfont?.italic === true,
       font: 'annotationfont',
       dataName: 'annotation',
       reserve: pointReserve(y),
@@ -7095,10 +7100,19 @@ function noteText(
   // **THE GROUPS ARE DRAWN IN THE ORDER THEY WERE WRITTEN** — `addChord` walks `elem.chord`
   // forward (`add-chord.js:6`), so `"^a""<l""_c"` is above, left, below. Ours pushed by
   // placement. A stable sort on the group keeps each group's own row order.
-  const pushed = texts.splice(annotationsFrom)
+  //
+  // **AND THE CHORD SYMBOL IS ONE OF THOSE ENTRIES** — `elem.chord` holds it beside the
+  // annotations in source order, so `"^rit.""F"F` draws `rit.` first and `"F""^rit."F` draws
+  // `F` first. Ours always drew the chord first. It sorts in front of the first group written
+  // after it.
+  const chordStart = event.chordSymbolSourceRange?.start
+  const chordGroup =
+    chordStart === undefined ? -1 : groupStarts.filter((start) => start < chordStart).length - 0.5
+  const pushed = texts.splice(chordFrom)
+  const chordCount = annotationsFrom - chordFrom
   texts.push(
     ...pushed
-      .map((t, i) => ({ t, g: groupOfPush[i] ?? 0 }))
+      .map((t, i) => ({ t, g: i < chordCount ? chordGroup : (groupOfPush[i - chordCount] ?? 0) }))
       .sort((x, y) => x.g - y.g)
       .map(({ t }) => t),
   )
@@ -12413,14 +12427,25 @@ function layoutMeasure(
   const partIfBefore = (range: SourceRange | null | undefined): void => {
     if (partAfterBar && range != null && partAfter < range.start) drawPart()
   }
+  // …**AND A `[Q:]` TAKES ITS PLACE AMONG THE FIELDS IN SOURCE ORDER** — `[M:3/4][Q:1/4=140]`
+  // is meter, then tempo, in abcjs's child list, the order they were read. Ours drew the
+  // tempo ahead of every field. Measured 2026-12-14 against abcjs 6.7.3's SVG, with `[K:]`,
+  // `[M:]` and a clef each before and after the `[Q:]`.
+  const tempoAt = measure.tempoChangeSourceRange?.start ?? Number.POSITIVE_INFINITY
+  const tempoIfBefore = (range: SourceRange | null | undefined): void => {
+    if (range != null && tempoAt < range.start) drawTempoChange()
+  }
   if (keyChangeAt < openingBarAt) {
-    drawTempoChange()
+    tempoIfBefore(measure.clefChangeSourceRange)
     drawClefChange()
+    tempoIfBefore(measure.keyChangeSourceRange)
     drawEarlierKeysAt(0)
     drawKeyChange()
     if (!staffMeterHere && !partAfterBar) drawPart()
+    tempoIfBefore(measure.meterChanges?.[0]?.range ?? measure.meterChangeSourceRange)
     drawMeterChange()
     drawWrapInjected()
+    drawTempoChange()
     if (!partAfterBar) drawPart()
     drawOpeningBar()
     drawPart()
@@ -12429,18 +12454,24 @@ function layoutMeasure(
     // …**A `[Q:]` WRITTEN BEFORE THE OPENING BAR IS DRAWN BEFORE IT** — `|[Q:1/4=90]|:` is
     // tempo, then bar, in abcjs's child list, and the bar after a tempo takes no left shift
     // (`layout/voice-elements.js:66-67`). Drawn after it, the line came out 5px wider.
-    if ((measure.tempoChangeSourceRange?.start ?? Number.POSITIVE_INFINITY) < openingBarAt) drawTempoChange()
+    // (Only where there IS an opening bar: with none, `openingBarAt` is infinite and this drew
+    // every leading `[Q:]` ahead of the fields written before it.)
+    if (openingBarAt !== Number.POSITIVE_INFINITY && tempoAt < openingBarAt) drawTempoChange()
     drawOpeningBar()
+    // …and after the bar, the same source order among the fields — see `tempoIfBefore`.
     partIfBefore(measure.tempoChangeSourceRange)
-    drawTempoChange()
+    tempoIfBefore(measure.clefChangeSourceRange)
     partIfBefore(measure.clefChangeSourceRange)
     drawClefChange()
+    tempoIfBefore(measure.keyChangeSourceRange)
     partIfBefore(measure.keyChangeSourceRange)
     drawEarlierKeysAt(0)
     drawKeyChange()
+    tempoIfBefore(measure.meterChanges?.[0]?.range ?? measure.meterChangeSourceRange)
     partIfBefore(measure.meterChanges?.[0]?.range ?? measure.meterChangeSourceRange)
     drawMeterChange()
     drawWrapInjected()
+    drawTempoChange()
     drawPart()
   }
 
@@ -18802,8 +18833,8 @@ function topTextBlock(
        * comparison of the markup, where `font-weight` is an attribute rather than a
        * consequence.
        */
-      bold: false,
-      italic: false,
+      bold: fonts.titlefont?.bold === true,
+      italic: fonts.titlefont?.italic === true,
       anchor: titleAnchor,
       ...selectableIn('title', metadata.titleRanges[0], plainText(title)),
     }, 'titlefont', titleX)
@@ -18823,8 +18854,8 @@ function topTextBlock(
       x: titleX,
       y: baselineOf(subtitle, sizeOf('subtitlefont'), boxPad('subtitlefont')),
       size: sizeOf('subtitlefont'),
-      bold: false,
-      italic: false,
+      bold: fonts.subtitlefont?.bold === true,
+      italic: fonts.subtitlefont?.italic === true,
       anchor: titleAnchor,
       ...faceIn('subtitlefont'),
       ...boxIn('subtitlefont', titleX, plainText(subtitle), titleAnchor),
@@ -19295,8 +19326,8 @@ function appendFreeText(
           advanceAt: advances.length,
           rowExtra: size + boxPad('subtitlefont'),
           size,
-          bold: false,
-          italic: false,
+          bold: fonts.subtitlefont?.bold === true,
+          italic: fonts.subtitlefont?.italic === true,
           anchor: 'middle',
           ...fontIn('subtitlefont'),
           // The row's own font and text, as `boxIn`'s twin in the top block already does —
