@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: abcjs does the same thing
+    url: https://github.com/paulrosen/abcjs/issues
+    about: abcts follows abcjs; please report it to abcjs first.

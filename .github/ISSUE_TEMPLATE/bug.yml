@@ -1,0 +1,29 @@
+name: abcts differs from abcjs
+description: The same ABC draws or plays differently in abcts and abcjs.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        abcts follows abcjs. If abcjs does the same thing, please report it to [abcjs](https://github.com/paulrosen/abcjs/issues) first: when abcjs fixes it, abcts follows. If we find that this issue comes from abcjs, we'll ask you to report it there.
+  - type: textarea
+    id: abc
+    attributes:
+      label: The ABC
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: What abcjs does, and what abcts does
+      description: Screenshots, SVG or MIDI help. Say which abcjs version you compared with.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Checked against abcjs
+      options:
+        - label: I tried the same ABC in abcjs, and abcjs behaves differently from abcts.
+          required: true
