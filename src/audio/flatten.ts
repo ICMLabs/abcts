@@ -2473,9 +2473,18 @@ export function flattenAudio(
              * (`abc_midi_flattener.js:170-182`). The file writer then puts every program ahead
              * of the notes. Ours ignored the command. Measured 2026-09-24.
              */
+            /**
+             * **A MID-VOICE `%%MIDI channel 10` PUTS THE VOICE ON THE DRUM KIT.** abcjs's
+             * sequencer pushes `{el_type: 'instrument', program: PERCUSSION_PROGRAM}` for it
+             * and nothing for any other channel (`abc_midi_sequencer.js:349-353`) — pushed
+             * outright, not through `addIfDifferent`, and the flattener then treats it like
+             * any program change. Ours ignored the command, so the voice stayed on its own
+             * channel. Measured 2026-12-14 against abcjs 6.7.3's `getMidiFile`.
+             */
+            case 'channel':
             case 'program': {
-              const to = params[0]
-              if (typeof to !== 'number' || to === lastInstrument) continue
+              const to = cmd === 'channel' ? (params[0] === 10 ? PERCUSSION_PROGRAM : undefined) : params[0]
+              if (typeof to !== 'number' || (cmd === 'program' && to === lastInstrument)) continue
               lastInstrument = to
               const last = track[track.length - 1]
               if (last?.cmd === 'program') track[track.length - 1] = { ...last, instrument: to }
@@ -2889,10 +2898,25 @@ function percKey(pitch: { step: string; octave: number; accidental: number | nul
 }
 
 /** The transpose in force — the clef's if it states one, else the global `%%MIDI`. */
-const transposeOfFactory =
-  (global: number) =>
-  (item: Timed): number =>
-    item.clefTranspose !== 0 ? item.clefTranspose : global
+/**
+ * **A PERCUSSION STAFF NEGATES THE GLOBAL TRANSPOSE, AND FOR GOOD.** abcjs pushes
+ * `{el_type: 'transpose', transpose: 0}` at every line whose staff has a `perc` clef
+ * (`abc_midi_sequencer.js:171-173`, "Negate any transposition for the percussion staff"),
+ * and the flattener's `transpose` keeps that 0 until another transpose element arrives. So
+ * `midiTranspose: 2` moves a `clef=perc` voice's notes not at all; ours moved them by 2.
+ * Measured 2026-12-14 against abcjs 6.7.3's `getMidiFile`.
+ *
+ * ponytail: abcjs tests the clef at each LINE START; this negates from the first percussion
+ * item, so a mid-line `[K: clef=perc]` negates a few notes early. Upgrade when a tune
+ * switches to a percussion clef mid-line under a transpose.
+ */
+const transposeOfFactory = (global: number) => {
+  let negated = false
+  return (item: Timed): number => {
+    if (item.percussion) negated = true
+    return item.clefTranspose !== 0 ? item.clefTranspose : negated ? 0 : global
+  }
+}
 
 /**
  * A microtone's alteration in abcjs's units — `^/` is +0.25, `_3/2` is -0.75.
