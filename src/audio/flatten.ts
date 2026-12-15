@@ -93,6 +93,14 @@ export interface FlatAudio {
    * identity `writtenTimeline` files tempo changes under.
    */
   readonly elementTimings: ReadonlyMap<MusicEvent, ElementTiming>
+  /**
+   * **WHICH VOICE EACH `voicesOff` INDEX NAMES** — the `V:` id of the voice that opens each
+   * sounding track, in the order `voicesOff` counts them: staff by staff in `%%score` order,
+   * each staff's overlays (`<id>&1`, `<id>&2`, …) after its voices. A host muting by id reads
+   * this rather than guessing from the `V:` order, which an overlay or a `%%score` reorder
+   * breaks. Not an abcjs surface: abcjs hands its host no such list.
+   */
+  readonly voiceIds?: readonly string[]
 }
 
 export interface ElementTiming {
@@ -2850,6 +2858,7 @@ export function flattenAudio(
     totalDuration: Math.round(totalDuration * MICRO) / MICRO,
     tracks,
     elementTimings,
+    voiceIds: soundingVoices.map((v) => v.id),
   }
 }
 

@@ -21,7 +21,9 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { flattenAudio } from "../src/audio/flatten.js";
 import { synth } from "../src/compat/index.js";
+import { parse } from "../src/parser/parser.js";
 import { renderAll } from "./render-all.js";
 
 const oracle = JSON.parse(
@@ -44,3 +46,19 @@ describe("open-edition parity cases vs abcjs 6.7.3", () => {
     });
   }
 });
+
+/**
+ * `FlatAudio.voiceIds` — which voice each `voicesOff` index names. Checked against what abcjs silences:
+ * `voicesOff: [3]` on this tune silences A's overlay (69, 71, 72, 74) and nothing else (measured 2026-12-14).
+ */
+describe("voiceIds", () => {
+  it("is staff-major in %%score order, each staff's overlays after its voices", () => {
+    const abc =
+      "X:1\nM:4/4\nL:1/4\n%%score B (A C)\nV:A\nV:B clef=bass\nV:C\nK:C\n" +
+      "[V:A] c d e f & A B c d|\n[V:B] C, D, E, F,|\n[V:C] G A B c|\n";
+    const score = parse(abc, { mode: "abcjs-strict" }).scores[0];
+    if (score === undefined) throw new Error("no tune");
+    expect(flattenAudio(score).voiceIds).toEqual(["B", "A", "C", "A&1"]);
+  });
+});
+
