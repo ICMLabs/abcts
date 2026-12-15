@@ -1,0 +1,19 @@
+name: Close pull requests
+# abcts follows abcjs and takes no pull requests (CONTRIBUTING.md). This job never checks out the pull
+# request's code; it only comments and closes.
+on:
+  pull_request_target:
+    types: [opened, reopened]
+permissions:
+  pull-requests: write
+jobs:
+  close:
+    if: ${{ !contains(fromJSON('["OWNER", "MEMBER"]'), github.event.pull_request.author_association) }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          gh pr close "$NUMBER" --comment "Thanks for your interest. abcts follows abcjs and doesn't accept pull requests: changes come only from abcjs. Please see CONTRIBUTING.md; if abcjs behaves the same way, report it to abcjs."
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
