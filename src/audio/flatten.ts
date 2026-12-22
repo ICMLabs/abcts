@@ -2266,7 +2266,8 @@ export function flattenAudio(
       },
     ]
     if (instrument === undefined) instrument = voiceProgram
-    /** The voice's last `instrument` element — `addIfDifferent`'s comparison. */
+    /** The voice's last `instrument` element: `addIfDifferent`'s comparison, and what each note and grace note carries
+     *  (`currentInstrument`, `abc_midi_flattener.js:173, 584-589, 717-727`). */
     let lastInstrument = voiceProgram
 
     let accidentals = percussion ? [0, 0, 0, 0, 0, 0, 0] : keyAccidentals(score.key)
@@ -2625,7 +2626,7 @@ export function flattenAudio(
           const raw =
             mappedGrace ?? midiPitchOf(g, accidentals, barAccidentals, null) + transposeOf(item)
           const sound =
-            mappedGrace === undefined && voiceProgram === PERCUSSION_PROGRAM
+            mappedGrace === undefined && lastInstrument === PERCUSSION_PROGRAM
               ? percMap[percKey(g)]?.sound
               : undefined
           const resolved = sound === undefined ? adjustForMicroTone(raw) : { pitch: sound }
@@ -2636,7 +2637,7 @@ export function flattenAudio(
             start: at,
             duration: each,
             gap: 0,
-            instrument: voiceProgram,
+            instrument: lastInstrument,
             style: 'grace',
             ...('cents' in resolved && resolved.cents !== undefined
               ? { cents: resolved.cents }
@@ -2662,7 +2663,7 @@ export function flattenAudio(
             volume: mods.velocity ?? volume,
             start: mainStart,
             duration: mainDuration,
-            instrument: voiceProgram,
+            instrument: lastInstrument,
             ...endTypeAndGap(mods.endType, slurCount, mainDuration, startingTempo),
           })
         }
@@ -2731,7 +2732,7 @@ export function flattenAudio(
             volume: pitchVolume,
             start: mainStart,
             duration: headDuration,
-            instrument: voiceProgram,
+            instrument: lastInstrument,
             ...endTypeAndGap(mods.endType, slurCount, headDuration, startingTempo),
           }
           if (mods.ornament !== undefined) doModifiedNotes(mods.ornament, drum, item.factor, track)
@@ -2761,7 +2762,7 @@ export function flattenAudio(
          * vertical position, so it is the written place on the staff that names the drum.
          */
         const percussionSound =
-          voiceProgram === PERCUSSION_PROGRAM ? percMap[percKey(written)]?.sound : undefined
+          lastInstrument === PERCUSSION_PROGRAM ? percMap[percKey(written)]?.sound : undefined
         const { pitch, cents } =
           percussionSound === undefined
             ? adjustForMicroTone(raw)
@@ -2772,7 +2773,7 @@ export function flattenAudio(
           volume: pitchVolume,
           start: mainStart,
           duration: headDuration,
-          instrument: voiceProgram,
+          instrument: lastInstrument,
           ...endTypeAndGap(mods.endType, slurCount, headDuration, startingTempo),
           ...(cents === undefined ? {} : { cents }),
         }
