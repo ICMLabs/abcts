@@ -5,6 +5,8 @@
 
 ## Install
 
+abcts is on npm: [npmjs.com/package/abcts](https://www.npmjs.com/package/abcts).
+
 ```sh
 npm install abcts
 ```
