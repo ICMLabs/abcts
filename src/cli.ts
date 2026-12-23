@@ -97,12 +97,18 @@ export function main(argv: readonly string[]): number {
   return 0
 }
 
+/** Whether `path` (`argv[1]`) is this command: the file itself, or the `abcts` link npm installs for it. */
+export function isProgram(path: string | undefined): boolean {
+  return /(^|[\\/])(abcts|cli\.(js|cjs|ts))$/.test(path ?? '')
+}
+
 // Only run when invoked as a program, so importing this module in a test does nothing.
-if (process.argv[1]?.endsWith('cli.js') || process.argv[1]?.endsWith('cli.ts')) {
+if (isProgram(process.argv[1])) {
   try {
-    process.exit(main(process.argv.slice(2)))
+    // Not `process.exit`, which can cut off an SVG still being written to a pipe.
+    process.exitCode = main(process.argv.slice(2))
   } catch (error) {
     process.stderr.write(`error: ${error instanceof Error ? error.message : String(error)}\n`)
-    process.exit(1)
+    process.exitCode = 1
   }
 }

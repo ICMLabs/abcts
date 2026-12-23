@@ -1,7 +1,7 @@
 {
   "name": "abcts",
-  "version": "6.7.3",
-  "description": "Modern TypeScript ABC notation library \u2014 community successor to abcjs",
+  "version": "1.0.0",
+  "description": "TypeScript library for rendering and playing ABC music notation in a browser; an API-compatible port of abcjs",
   "keywords": [
     "abc",
     "abc-notation",
@@ -19,7 +19,7 @@
     "type": "git",
     "url": "git+https://github.com/ICMLabs/abcts.git"
   },
-  "homepage": "https://github.com/ICMLabs/abcts#readme",
+  "homepage": "https://icmlabs.net/abcts/",
   "bugs": {
     "url": "https://github.com/ICMLabs/abcts/issues"
   },
@@ -51,6 +51,7 @@
   ],
   "scripts": {
     "build": "tsup",
+    "prepublishOnly": "npm run typecheck && npm run build",
     "dev": "tsup --watch",
     "test": "vitest run",
     "test:watch": "vitest",
