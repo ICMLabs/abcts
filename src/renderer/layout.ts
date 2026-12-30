@@ -1890,7 +1890,7 @@ function layoutKeySignature(
     const entry = {
       name: glyph,
       step: placeKeyAccidental(
-        keyStepOf(acc.step, acc.quarters > 0),
+        keyStepOf(acc.step, acc.quarters > 0 || acc.high === true),
         keyAccKind(acc.quarters),
         clef,
       ),
@@ -2076,7 +2076,7 @@ function layoutKeyChange(
     for (const acc of key.extra ?? []) {
       const entry = {
         name: KEY_ACCIDENTAL_GLYPH[acc.quarters] ?? 'accidentalNatural',
-        step: keyStepOf(acc.step, acc.quarters > 0),
+        step: keyStepOf(acc.step, acc.quarters > 0 || acc.high === true),
         letter: acc.step,
         acc: keyAccKind(acc.quarters),
       }

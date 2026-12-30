@@ -29,6 +29,7 @@
  */
 
 import {
+  BAGPIPE_ACCIDENTALS,
   type KeySignature,
   keyFifths,
   type Meter,
@@ -44,7 +45,7 @@ import {
 } from '../core/model.js'
 import { ABCJS_PERC_NOTE_NAMES } from '../renderer/abcjs-constants.js'
 import { type ChordOptions, ChordTrack } from './chord-track.js'
-import { getBarLength } from './timing.js'
+import { getBarLength, meterOf } from './timing.js'
 
 /** One `{cmd: 'note'}` row, exactly as abcjs's flattener emits it. */
 export interface MidiNote {
@@ -319,6 +320,8 @@ function beatLengthOf(meter: Meter | null): number {
 
 /** Semitone alteration per diatonic step index, from the key's position on the circle. */
 function keyAccidentals(key: KeySignature): number[] {
+  // `K:HP` prints no signature and still sounds F and C sharp (`abc_midi_sequencer.js:666`).
+  if (key.bagpipe === 'HP') return keyAccidentals({ ...key, bagpipe: 'Hp', extra: BAGPIPE_ACCIDENTALS })
   const out = [0, 0, 0, 0, 0, 0, 0]
   const fifths = keyFifths(key)
   const order = fifths >= 0 ? SHARP_ORDER : FLAT_ORDER
@@ -418,13 +421,39 @@ function endingNumbers(volta: string): number[] {
   return nums
 }
 
+/** How many elements abcjs's voice holds from measure `from` on: notes, rests, bars, changes. */
+const elementsFrom = (
+  measures: readonly {
+    readonly events: readonly MusicEvent[]
+    readonly closingBarline: unknown
+    readonly keyChange: unknown
+    readonly meterChange: unknown
+  }[],
+  from: number,
+): number =>
+  measures
+    .slice(from)
+    .reduce(
+      (n, m) =>
+        n +
+        m.events.filter((e) => e.type !== 'rest' || e.kind !== 'spacer').length +
+        (m.closingBarline === null ? 0 : 1) +
+        (m.keyChange === null ? 0 : 1) +
+        (m.meterChange === null ? 0 : 1),
+      0,
+    )
+
 function resolveRepeats<
   M extends {
     readonly openingBarline: unknown
     readonly closingBarline: unknown
     readonly volta: string | null
+    readonly voltaAtClose?: true
+    readonly events: readonly MusicEvent[]
+    readonly keyChange: unknown
+    readonly meterChange: unknown
   },
->(measures: readonly M[]): readonly { measure: M; take?: number }[] {
+>(measures: readonly M[]): readonly { measure: M; take?: number; restart?: true }[] {
   // INDEXED BY BARLINE, NOT BY MEASURE, and that is the whole of the translation. abcjs
   // records a bar ELEMENT's position; bar k sits between measure k-1 and measure k, so a
   // section that STARTS there starts at measure k and one that ENDS there ends at k-1. One
@@ -449,7 +478,7 @@ function resolveRepeats<
    * Open rows `abcjs-visual-tablature-17-stretchlast#0` and
    * `abcjs-visual-options-01-fonts#0`.
    */
-  const firstVolta = measures[0]?.volta
+  const firstVolta = measures[0]?.voltaAtClose === true ? null : measures[0]?.volta
   if (firstVolta != null && firstVolta !== '') {
     sections.push({ type: 'startEnding', index: 0, endings: endingNumbers(firstVolta) })
   }
@@ -504,8 +533,15 @@ function resolveRepeats<
      * E2|]` unrolled as a bare repeat of the whole thing — `C D C D E` where abcjs plays
      * `C C D E E`. Open row `abcts-endings#2`.
      */
-    if (after?.volta != null && after.volta !== '') {
-      sections.push({ type: 'startEnding', index: k, endings: endingNumbers(after.volta) })
+    // A label that ends its line sits on the measure BEFORE its barline (`voltaAtClose`).
+    const volta =
+      before?.voltaAtClose === true
+        ? before.volta
+        : after?.voltaAtClose === true
+          ? null
+          : after?.volta
+    if (volta != null && volta !== '') {
+      sections.push({ type: 'startEnding', index: k, endings: endingNumbers(volta) })
     }
     if (opens) sections.push({ type: 'startRepeat', index: k })
   }
@@ -529,7 +565,7 @@ function resolveRepeats<
   if (
     lastSection !== undefined &&
     lastSection.type !== 'startRepeat' &&
-    lastSection.index <= lastIndex
+    elementsFrom(measures, lastSection.index) > 1
   ) {
     sections.push({ type: 'startRepeat', index: lastSection.index, synthetic: true })
   }
@@ -537,7 +573,7 @@ function resolveRepeats<
 
   interface Repeat {
     common: { start: number; end?: number }
-    endings?: ({ start: number; end?: number } | undefined)[]
+    endings?: ({ start: number; end?: number; truncated?: true } | undefined)[]
     /**
      * The common span ends INSIDE its last measure, at that measure's first event — see the
      * gap arm. Only a span ending on a SYNTHETIC section can, because only that section's
@@ -554,7 +590,9 @@ function resolveRepeats<
           if (current.common.end === undefined) current.common.end = section.index - 1
           for (const e of current.endings ?? []) {
             if (e !== undefined && e.end === undefined && e.start !== section.index) {
-              e.end = section.index - 1
+              // The synthetic section is the ELEMENT after its bar, and a span ends ON it.
+              e.end = section.synthetic === true ? section.index : section.index - 1
+              if (section.synthetic === true) e.truncated = true
             }
           }
           // A trailing `:|` after endings means one more bare pass of the common span.
@@ -638,7 +676,7 @@ function resolveRepeats<
     instructions.push(c)
   }
 
-  const out: { measure: M; take?: number }[] = []
+  const out: { measure: M; take?: number; restart?: true }[] = []
   /**
    * ⚠️ **`truncate` IS THE ONE PLACE A SPAN CAN STOP INSIDE A MEASURE**, and it exists
    * because abcjs's spans are ELEMENT ranges where ours are measure ranges. Every span end
@@ -650,28 +688,35 @@ function resolveRepeats<
    * element lies between the two copies, which is what keeps `lastBarTime` where it was and
    * makes the second copy an on-beat rather than a downbeat.
    */
-  const span = (from: number, to: number, truncate = false): void => {
+  /** `restart`: a pass of the tune's opening span, which holds the opening key and meter too. */
+  const span = (from: number, to: number, truncate = false, common = false): void => {
     for (let i = Math.max(0, from); i <= to; i += 1) {
       const m = measures[i]
       if (m === undefined) continue
-      out.push(truncate && i === to ? { measure: m, take: 1 } : { measure: m })
+      out.push({
+        measure: m,
+        ...(truncate && i === to ? { take: 1 } : {}),
+        ...(common && i === 0 ? { restart: true as const } : {}),
+      })
     }
   }
   for (const r of instructions) {
     const end = r.common.end ?? lastIndex
     const cut = r.commonTruncated === true
-    if (r.endings === undefined) span(r.common.start, end, cut)
+    if (r.endings === undefined) span(r.common.start, end, cut, true)
     else if (r.endings.length === 0) {
-      span(r.common.start, end, cut)
-      span(r.common.start, end, cut)
+      span(r.common.start, end, cut, true)
+      span(r.common.start, end, cut, true)
     } else {
       for (const ending of r.endings) {
         if (ending === undefined) continue
-        span(r.common.start, end, cut)
+        span(r.common.start, end, cut, true)
         // …AND AN ENDING WITH NO `end` EMITS NOTHING. `duplicateSpan`'s
         // `for (i = start; i <= end; i++)` with `end === undefined` runs zero times
         // (`synth/repeats.js:165`), so the pass takes the common span alone.
-        if (ending.start >= 0 && ending.end !== undefined) span(ending.start, ending.end)
+        if (ending.start >= 0 && ending.end !== undefined) {
+          span(ending.start, ending.end, ending.truncated === true)
+        }
       }
     }
   }
@@ -780,7 +825,7 @@ interface WrittenTimeline {
   readonly positionOf: Map<object, number>
 }
 
-function writtenTimeline(voice: Voice, startMeter: Meter | null): WrittenTimeline {
+function writtenTimeline(voice: Voice, tuneMeter: Meter): WrittenTimeline {
   const durationsOf = new Map<object, number[]>()
   const positionOf = new Map<object, number>()
   let written = 0
@@ -826,7 +871,6 @@ function writtenTimeline(voice: Voice, startMeter: Meter | null): WrittenTimelin
    * construction, so one flat pass answers both. Open row
    * `abcts-bars-graces-and-groups#19`.
    */
-  let meter: Meter | null = startMeter
   const flat = voice.measures.flatMap((m) => m.events)
   /** The same walk, indexed by group, so a tuplet start is not a scan of the voice. */
   const inGroupOf = new Map<number, MusicEvent[]>()
@@ -840,7 +884,6 @@ function writtenTimeline(voice: Voice, startMeter: Meter | null): WrittenTimelin
   let flatIndex = -1
 
   for (const measure of voice.measures) {
-    if (measure.meterChange !== null) meter = measure.meterChange
     positionOf.set(measure, written)
     const durations: number[] = []
     for (const [index, event] of measure.events.entries()) {
@@ -906,9 +949,9 @@ function writtenTimeline(voice: Voice, startMeter: Meter | null): WrittenTimelin
       let dur = spacer
         ? 0
         : multiMeasure
-          ? // A tune with no `M:` still has a measure length and it is 1 — abcjs's own
-            // `var measureLength = 1` default (`abc_midi_sequencer.js:10`).
-            bars * (meter === null ? 1 : meter.numerator / meter.denominator)
+          ? // `tune.getBarLength()` reads the tune's FIRST meter wherever the rest stands
+            // (`abc_parse_music.js:1168`, `abc_tune.js:145`), and 4/4 where there is none.
+            bars * (tuneMeter.numerator / tuneMeter.denominator)
           : ratToNumber(event.duration)
       /**
        * **A ZERO-LENGTH NOTE IS TIMED AS A QUARTER** — `noteElem.duration =
@@ -1004,12 +1047,11 @@ function collectTempoChanges(
 ): Map<number, number> {
   const changes = new Map<number, number>([[0, startingTempo]])
   for (const voice of voices) {
-    const { durationsOf, positionOf } = writtenTimeline(voice, score.meter)
-    let meter = score.meter
+    const { durationsOf, positionOf } = writtenTimeline(voice, meterOf(score))
     for (const measure of voice.measures) {
-      if (measure.meterChange !== null) meter = measure.meterChange
       if (measure.tempoChange == null) continue
-      const qpm = qpmOfTempo(measure.tempoChange, meter)
+      // `getBeatLength` reads the tune's FIRST meter for every tempo in it.
+      const qpm = qpmOfTempo(measure.tempoChange, meterOf(score))
       /**
        * ⚠️ **AND THE POSITION IS THE `[Q:]`'S OWN, NOT ITS MEASURE'S.** abcjs pushes the
        * `tempo` element where the field is WRITTEN and stamps it with the voice's
@@ -1035,6 +1077,61 @@ function collectTempoChanges(
     }
   }
   return changes
+}
+
+/**
+ * Which pitches of each event start and end a tie, as abcjs's PARSER stamps them: in written
+ * order, before any repeat is unrolled.
+ *
+ * It keeps two states. `inTie` is a `-` after a whole element, and the next note, chord or
+ * rest takes it, whatever its pitch. `inTieChord` is a `-` inside a chord, held by POSITION
+ * until the next chord (`abc_parse_music.js:381-406, 529-538`). Both are saved where a first
+ * ending starts and restored where `:|` starts the next one (`abc_parse.js:138-176`).
+ */
+function tieFlagsOf(
+  voice: Voice,
+): Map<MusicEvent, { readonly starts: readonly boolean[]; readonly ends: readonly boolean[] }> {
+  const out = new Map<MusicEvent, { starts: boolean[]; ends: boolean[] }>()
+  let inTie = false
+  let inTieChord = new Set<number>()
+  let held: { inTie: boolean; inTieChord: Set<number> } | null = null
+  const ending = (barline: unknown): void => {
+    if (barline !== 'repeatEnd') held = { inTie, inTieChord: new Set(inTieChord) }
+    else if (held !== null) {
+      inTie = held.inTie
+      inTieChord = new Set(held.inTieChord)
+    }
+  }
+  for (const [m, measure] of voice.measures.entries()) {
+    const volta = measure.volta !== null && measure.volta !== ''
+    if (volta && measure.voltaAtClose !== true) {
+      ending(measure.openingBarline ?? voice.measures[m - 1]?.closingBarline)
+    }
+    for (const event of measure.events) {
+      if (event.type === 'rest') {
+        if (event.kind !== 'spacer') inTie = false
+        continue
+      }
+      const whole = event.tiedToNext === true
+      const closes = inTie || event.tieLeading === true
+      inTie = whole
+      if (event.type === 'note') {
+        out.set(event, { starts: [whole], ends: [closes] })
+        continue
+      }
+      const starts: boolean[] = []
+      const ends: boolean[] = []
+      for (const k of event.pitches.keys()) {
+        const own = event.tiedPitches?.[k] === true
+        starts.push(whole || own)
+        ends.push(closes || inTieChord.delete(k))
+        if (own) inTieChord.add(k)
+      }
+      out.set(event, { starts, ends })
+    }
+    if (volta && measure.voltaAtClose === true) ending(measure.closingBarline)
+  }
+  return out
 }
 
 /**
@@ -1113,35 +1210,17 @@ function sequenceVoice(
    * restore the opening tempo rather than being a no-op at an already-changed position.
    */
   let lastTempo = startingTempo
-  const { durationsOf, positionOf } = writtenTimeline(voice, score.meter)
+  const { durationsOf, positionOf } = writtenTimeline(voice, meterOf(score))
   /** Open ties, keyed by written pitch, holding the index into `out` that owns them. */
   const ties = new Map<string, number>()
-  /**
-   * **A TIE WRITTEN INSIDE A CHORD IS A DIFFERENT MECHANISM, KEYED BY POSITION.**
-   *
-   * abcjs has two: `isInTie` for a mark after the element, consumed by the NEXT element
-   * whatever it is, and `multilineVars.inTieChord[<position in the chord>]` for a mark
-   * inside one, which **only the chord-parsing loop reads**
-   * (`abc_parse_music.js:381-386` against `:529-536`). So a `[C-E]` waits for the next
-   * CHORD, however far away, and stamps `endTie` on whatever pitch stands at that
-   * POSITION — the flattener then merges only if the pitch actually matches. Probed
-   * against abcjs 6.7.0:
-   *
-   *     [C-E]C|        C 0.25, C 0.25   the single note is not a chord: NO tie at all
-   *     [C-E]z[CE]|    C 0.5            the rest does not kill it, where `C-z C` dies
-   *     [C-E]D[CE]|    C 0.5            nor does an intervening NOTE
-   *     [C-E]|[CE]|    C 0.5            nor a barline
-   *     [C-E][CE]|     C 0.5            the ordinary case
-   *     [C-E][EC]|     C 0.25, no merge POSITION 0 is E there, so the pitch misses
-   *     [C-E][GE]|     C 0.25, no merge same, with a pitch that is in neither
-   *
-   * Ours closed it by NAME on the next element, so it merged into a single note and died
-   * at a rest — the two rows that differ above, found by the second ledger sweep.
-   */
-  const chordTies = new Map<number, { at: number; name: string }>()
+  const flags = tieFlagsOf(voice)
   const durations: number[] = []
 
-  for (const { measure, take } of resolveRepeats(voice.measures)) {
+  for (const { measure, take, restart } of resolveRepeats(voice.measures)) {
+    if (restart === true) {
+      key = score.key
+      meter = score.meter
+    }
     const measureDurations = durationsOf.get(measure) ?? []
     let written = positionOf.get(measure) ?? 0
     if (measure.startsSystem || line < 0) line += 1
@@ -1291,108 +1370,41 @@ function sequenceVoice(
       written += dur
       let tiedOver = false
       let silenced: Set<string> | undefined
-      /** The pitch names this element carries — see the tie-death rule below. */
-      const touched = new Set<string>()
-      if (event.type === 'note') {
-        const name = `${event.pitch.step}${event.pitch.octave}`
-        touched.add(name)
-        const open = ties.get(name)
-        if (open !== undefined) {
-          /**
-           * **A NOTE CLOSING A CHORD'S TIE EXTENDS THAT HEAD, NOT THE CHORD.** abcjs merges
-           * into `voice[tie.el].pitches[tie.pitch].duration` — a PITCH's duration
-           * (`abc_midi_flattener.js:305-307`) — where `durations` here is the element's, so
-           * `[CE]-C|` handed E the C's extension too: abcjs sounds C 0.25 and E 0.125, we
-           * sounded both 0.25. The chord arm below already writes the head; this is the
-           * same write from the other side.
-           */
+      if (event.type !== 'rest') {
+        /**
+         * **abcjs's `preProcess`, PITCH BY PITCH** (`abc_midi_flattener.js:275-318`). A pitch
+         * that STARTS a tie while one is already open on it extends that one and falls
+         * silent; so `C-DC-` is one long C under the D. A pitch that only ENDS one closes it.
+         * Anything else leaves the table alone: an open tie waits until its pitch is next
+         * tied, however far away.
+         *
+         * The extension goes to the PITCH that opened the tie, not to its element, so in
+         * `[CE]-C|` the E keeps its own length.
+         */
+        const pitches = event.type === 'note' ? [event.pitch] : event.pitches
+        const flag = flags.get(event)
+        for (const [k, pitch] of pitches.entries()) {
+          const name = `${pitch.step}${pitch.octave}`
+          const open = ties.get(name)
+          const starts = flag?.starts[k] === true
+          if (open === undefined) {
+            if (starts) ties.set(name, out.length)
+            continue
+          }
+          if (!starts && flag?.ends[k] !== true) continue
           const opener = out[open]
           if (opener?.event?.type === 'chord') {
             const extra = opener.tieExtra ?? new Map<string, number>()
             extra.set(name, (extra.get(name) ?? 0) + dur)
             ;(opener as { tieExtra?: Map<string, number> }).tieExtra = extra
           } else durations[open] = (durations[open] ?? 0) + dur
-          tiedOver = true
-          ties.delete(name)
+          if (event.type === 'chord') (silenced ??= new Set()).add(name)
+          else tiedOver = true
+          if (!starts) ties.delete(name)
         }
-        if (event.tiedToNext) ties.set(name, tiedOver ? (open as number) : out.length)
-      } else if (event.type === 'chord') {
-        /**
-         * **A CHORD'S TIES ARE ONE PER HEAD** — see `VoiceItem.tieExtra`. The bookkeeping is
-         * the note's, keyed by the head's own name rather than by the event, and it never
-         * touches `durations`: a chord with SOME heads tied still sounds and still spends
-         * its own time, and only the tied heads' note-offs move.
-         *
-         * `tiedToNext` is the whole-chord form (`[CEG]-`) and `tiedPitches` the partial one;
-         * a head that closes a tie and opens another carries the duration forward, which is
-         * the `open as number` arm the note path has.
-         */
-        // `[CEG]-` — the WHOLE-chord form, which is `isInTie` and closes by name on the
-        // next element. `tiedPitches` is the other mechanism entirely; see `chordTies`.
-        const whole = event.tiedToNext === true
-        const heads = event.tiedPitches ?? []
-        for (const [k, head] of event.pitches.entries()) {
-          const name = `${head.step}${head.octave}`
-          touched.add(name)
-          const open = ties.get(name)
-          let carried = false
-          /** Where the head this one continues was written, for either mechanism. */
-          let opener = open
-          if (open !== undefined) {
-            carried = true
-            ties.delete(name)
-          }
-          // …**AND THE POSITIONAL ONE IS CONSUMED WHATEVER STANDS HERE**, because abcjs's
-          // parser stamps `endTie` on that position before its flattener ever looks at the
-          // pitch. A miss therefore ends the tie rather than holding it open.
-          const positional = chordTies.get(k)
-          if (positional !== undefined) {
-            chordTies.delete(k)
-            if (!carried && positional.name === name) {
-              carried = true
-              opener = positional.at
-            }
-          }
-          if (carried && opener !== undefined) {
-            const item = out[opener]
-            if (item !== undefined) {
-              const extra = item.tieExtra ?? new Map<string, number>()
-              extra.set(name, (extra.get(name) ?? 0) + dur)
-              ;(item as { tieExtra?: Map<string, number> }).tieExtra = extra
-            }
-            ;(silenced ??= new Set()).add(name)
-          }
-          const at = carried && opener !== undefined ? opener : out.length
-          if (whole) ties.set(name, at)
-          if (heads[k] === true) chordTies.set(k, { at, name })
-        }
-        // …and a chord EVERY head of which was tied into is silent outright, which is what
-        // the whole-event flag already says.
-        tiedOver = silenced !== undefined && silenced.size === event.pitches.length
+        // A chord every head of which was tied into is silent outright.
+        if (event.type === 'chord') tiedOver = silenced?.size === event.pitches.length
       }
-      /**
-       * ⚠️ **A TIE CLOSES ON THE VERY NEXT NOTE ELEMENT AND DIES THERE IF IT CANNOT.**
-       * abcjs's PARSER, not its flattener, decides what may close a tie: it stamps
-       * `endTie` on the element that FOLLOWS the tied one whatever its pitch, and
-       * `preProcess` then looks that pitch up in its `ties` table — a miss just
-       * `delete pitch.endTie`, and the leftover `startTie` is dropped by the loop after
-       * the walk (`abc_midi_flattener.js:280-318`). So an open tie never survives one
-       * element.
-       *
-       * Measured through both engines, one variable per rung:
-       *
-       *     C-z C|     abcjs 0.125 + 0.125   ours 0.25          ← the rest kills it
-       *     C-D C|     abcjs three notes     ours 0.25 + D
-       *     [CE]-C|    abcjs C 0.25, E 0.125 ours E 0.25 too
-       *     C-|C|      both 0.25                                ← a BARLINE is not one
-       *     C-y C|     both 0.25                                ← nor is a `y` SPACER
-       *
-       * A REST is `el_type: 'note'` with no pitches and takes the `endTie` with it; a `y`
-       * is not, which is the same split the `currentTrackMilliseconds` stamp draws.
-       * Open row `abcts-rests-and-bars#1`.
-       */
-      if (event.type !== 'rest' || event.kind !== 'spacer')
-        for (const name of [...ties.keys()]) if (!touched.has(name)) ties.delete(name)
       out.push({
         kind: 'note',
         line,
@@ -1809,7 +1821,7 @@ function qpmOf(score: Score, options: AudioOptions): number {
   if (options.qpm !== undefined) return Math.trunc(options.qpm)
   const tempo = score.tempo
   if (tempo !== null && tempo.bpm !== null && score.tempoInline !== true) {
-    return qpmOfTempo(tempo, score.meter)
+    return qpmOfTempo(tempo, meterOf(score))
   }
   return options.defaultQpm ?? 180
 }

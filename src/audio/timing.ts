@@ -108,7 +108,7 @@ const ZERO_LENGTH_DRAWN = 0.25
  * none at all** (`abc_tune.js:181-220`). Not the header's meter: a tune may write its `K:`
  * before its `M:`.
  */
-function meterOf(score: Score): Meter {
+export function meterOf(score: Score): Meter {
   /**
    * **IT IS THE STAFF'S METER, WHICH IS THE ONE IN FORCE WHEN THE VOICE'S FIRST ELEMENT IS
    * EMITTED** — and a tune with no elements at all has no `lines`, so it falls through to

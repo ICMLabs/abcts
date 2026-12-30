@@ -29,6 +29,7 @@ import {
   ABC_FONT_DEFAULT_PT,
   type AbcFontType,
   Accidental,
+  BAGPIPE_ACCIDENTALS,
   type Barline,
   type Chord,
   type Clef,
@@ -201,6 +202,16 @@ function parseKey(content: string): KeySignature {
   //
   // The `K:` FORM is read too, in the `case 'K'` arm rather than here: abcjs's modifier
   // switch is shared between the two fields (`abc_parse_key_voice.js:411-418`).
+  const bagpipe = /^\s*(HP|Hp)(?![A-Za-z])/.exec(content)?.[1] as 'HP' | 'Hp' | undefined
+  if (bagpipe !== undefined) {
+    const own = parseKeyAccidentals(content.trim().slice(2))
+    const printed = bagpipe === 'Hp' ? BAGPIPE_ACCIDENTALS : []
+    const extra = [
+      ...printed.map((a) => own.find((o) => o.step === a.step) ?? a),
+      ...own.filter((o) => !printed.some((a) => a.step === o.step)),
+    ]
+    return { ...defaultKey(), none: true, bagpipe, ...(extra.length > 0 ? { extra } : {}) }
+  }
   const spec = (content.split(/\s+/)[0] ?? '').trim()
   // UPPERCASE ONLY. abcjs's `getKeyPitch` is a switch on `A`..`G` with the lowercase cases
   // COMMENTED OUT (`abc_tokenizer.js:33-46`), so `K:cm` finds no key at all and the tune
@@ -1687,7 +1698,7 @@ function hasKeySpec(content: string): boolean {
    * read them as B and A: `synth-flattener-20` grew a `keySignature` element beside each of
    * its two lowercase-initial clefs, and every accidental after them was wiped.
    */
-  return /^none\b/.test(first.toLowerCase()) || /^[A-G]/.test(first)
+  return /^none\b/.test(first.toLowerCase()) || /^([A-G]|H[Pp](?![A-Za-z]))/.test(first)
 }
 
 /**
@@ -1711,6 +1722,14 @@ function octaveModifier(spec: string): number | null {
 }
 
 const KNOWN_FIELDS = 'ABCDFGHIKLMNOPQRSTUVWXZmrsw'
+
+/**
+ * `d:|` at the head of a line is a note and a repeat, not a field. abcjs reads a line as a
+ * field only for the letters below and hands every other one to the music parser
+ * (`abc_parse_header.js:464-594`). `r:` is ABC 2.1's remark, which abcjs reads as music.
+ */
+const isMusicLine = (line: string, mode: CompatibilityMode): boolean =>
+  !/^[A-DF-IK-XZEmsw]:/.test(line) && (isStrict(mode) || line[0] !== 'r')
 
 /** Fields whose value is free text, so a `+:` continuation is meaningful. */
 const CONTINUABLE_FIELDS = 'ABCDFGHNORSTZw'
@@ -4595,7 +4614,7 @@ class Parser {
       if (!/^I:/.test(line)) this.lyricContinues = false
     }
 
-    if (/^[A-Za-z]:/.test(line)) {
+    if (/^[A-Za-z]:/.test(line) && !isMusicLine(line, this.mode)) {
       // `I: <directive>` IS `%%<directive>` (ABC 2.1 §11.4) — mid-tune included, and
       // inside a lyric continuation included. abcjs does not implement this: it has no
       // `I:` case at all, which is why the field's text ends up sung. Strict keeps that
@@ -6158,6 +6177,8 @@ class Parser {
         return
       }
       case 'K': {
+        // `K:HP` and `K:Hp` run `addDirective("bagpipes")` (`abc_parse_key_voice.js:240, 250`).
+        if (parseKey(value).bagpipe !== undefined) builder.bagpipes = true
         /**
          * **A TOKEN THE MODIFIER SWITCH DOES NOT RECOGNISE IS A WARNING** — `K:cm` is no key
          * at all (`getKeyPitch`'s lowercase cases are COMMENTED OUT), C major drawn, and one
@@ -7132,7 +7153,7 @@ class Parser {
            * `addTieToLastNote` wins — and `parseMusic` warns "Unknown character ignored" at
            * both, which then belong to no element. Measured on abcjs 6.7.3 (sibling
            * `dotted-tie-space`); ` .-E` after a space keeps its dotted tie. Extended keeps
-           * `D.- D` dotted, as abcm2ps and abc2svg dash it (abcMusicKit `ec2317de`).
+           * `D.- D` dotted, as abcm2ps and abc2svg dash it.
            */
           if (
             isStrict(this.mode) &&
@@ -7389,7 +7410,7 @@ class Parser {
            * even where nothing opened one — `-CDEF|` gives its C an `endTie`. Ours had
            * only the backward half. See `Note.tieLeading`.
            */
-          voice().markLeadingTie()
+          if (reachesBack) voice().markLeadingTie()
           dottedCurve = false
           i++
           if (reachesBack) {
@@ -7684,6 +7705,15 @@ class Parser {
          */
         case 'closeBracket':
         case 'barline': {
+          // GRACE NOTES WITH NO NOTE LEFT IN THE BAR hang on an invisible one: abcjs appends a
+          // spacer to carry them (`abc_parse_music.js:258-266`), so they are drawn and not played.
+          if (pendingGrace.length > 0) {
+            emit({
+              ...this.buildRest([{ ...token, aux: 'y' }], 0, builder).rest,
+              duration: rational(1, 8),
+              notatedDuration: rational(1, 8),
+            })
+          }
           closeBeamRun() // beams do not cross barlines; assign before the measure closes
           const text =
             token.kind === 'closeBracket'

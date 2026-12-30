@@ -191,6 +191,8 @@ export interface KeyAccidental {
   readonly step: DiatonicStep
   /** In QUARTER tones, so a half-sharp is 1 and a sharp is 2 — see `KeySignature.extra`. */
   readonly quarters: number
+  /** Drawn where a SHARP on this letter goes: the natural G of `K:Hp`, at the top of the staff. */
+  readonly high?: true
 }
 
 export interface KeySignature {
@@ -212,7 +214,19 @@ export interface KeySignature {
    * but IS a key: a renderer draws nothing here, and no step is implicitly altered.
    */
   readonly none: boolean
+  /**
+   * `K:HP` and `K:Hp`, the Highland bagpipe keys. Both sound F and C sharp and turn on
+   * `%%bagpipes`; `Hp` prints them, with a natural G, and `HP` prints nothing.
+   */
+  readonly bagpipe?: 'HP' | 'Hp'
 }
+
+/** The signature `K:Hp` prints, in abcjs's order (`abc_parse_key_voice.js:251`). */
+export const BAGPIPE_ACCIDENTALS: readonly KeyAccidental[] = [
+  { step: 'g', quarters: 0, high: true },
+  { step: 'f', quarters: 2 },
+  { step: 'c', quarters: 2 },
+]
 
 // ─── Clef ────────────────────────────────────────────────────────────────────
 

@@ -1,6 +1,6 @@
 # Parity status — abcts vs abcjs 6.7.3
 
-**As of 2026-11-18.** abcts renders the same SVG file and writes the same MIDI file as abcjs
+**As of 2026-12-30.** abcts renders the same SVG file and writes the same MIDI file as abcjs
 6.7.3, byte for byte, on every tune in its main test corpus, apart from a small set of
 declared cases where abcjs itself produces broken output (listed below). One tune in a second
 corpus is still open.
@@ -14,9 +14,10 @@ corpus is still open.
 | Glyph placement | Notehead, ledger and stem centres to 0.05px, against abcjs's own SVGs | **0 of 151** |
 | MIDI | The MIDI file, byte for byte | **0 differ** (19 declared divergences) |
 | Audio events and timing | Every note's pitch, start, duration and volume; the playback clock; timing callbacks; the chord accompaniment grid | **0 differ** |
+| Playback, everyday tunebooks | Every note's pitch, start and duration on 5,684 distinct tunes from session tunebooks | **0 differ** (2026-12-30); abcjs itself throws on 1 |
 | Parse and tune object | Every value of every element, source spans, voices, warnings, metadata and the tune accessors | **0 differ**, apart from the rendering divergence below |
 | Public API | abcjs's 64 public symbols | **0 missing** |
-| Test suite | `npm test` | **3,567 of 3,569 pass** (2026-12-15); the 2 failures are a missing visual baseline for the corpus tune `wrap-short-voice`, added 2026-12-04, not an abcjs difference |
+| Test suite | `npm test` | **3,608 of 3,608 pass** (2026-12-30) |
 
 ## Declared divergences
 

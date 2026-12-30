@@ -630,7 +630,7 @@ export const keyElement = (key: KeySignature, clef: Clef): AbcElement => {
    * apart for several letters.
    */
   for (const acc of key.extra ?? []) {
-    const up = acc.quarters > 0;
+    const up = acc.quarters > 0 || acc.high === true;
     const step = placeKeyAccidental(keyStepOf(acc.step, up), keyAccKind(acc.quarters), clef);
     const entry = {
       acc: KEY_ACCIDENTAL_ACC[acc.quarters] ?? "natural",
@@ -657,7 +657,7 @@ export const keyElement = (key: KeySignature, clef: Clef): AbcElement => {
     // back the key IN FORCE and only the mode is overwritten, and a header's key in force is
     // the `{root: 'none', acc: ''}` seed. An inline or body one never gets this far — the
     // parser keeps the previous key outright.
-    root: key.none || abcjsKeepsKey(key) ? "none" : key.tonic.step.toUpperCase(),
+    root: key.bagpipe ?? (key.none || abcjsKeepsKey(key) ? "none" : key.tonic.step.toUpperCase()),
     acc:
       key.none ||
       abcjsKeepsKey(key) ||
